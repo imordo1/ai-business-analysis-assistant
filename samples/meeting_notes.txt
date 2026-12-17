@@ -1,0 +1,97 @@
+MEETING DETAILS
+Title: Payment Confirmation Modernization - Requirements Discovery
+Date: December 10, 2026
+Time: 10:00 AM - 10:30 AM PT
+Duration: 30 minutes
+Participants:
+- Sarah Chen - Product Owner
+- Michael Torres - Billing Operations
+- Jennifer Lee - QA Lead
+- Alex Morgan - Integration Engineer
+- Priya Patel - Customer Experience Manager
+
+SUMMARY
+The team reviewed customer complaints about missing or delayed payment confirmation emails after payments are made through a third-party hosted payment portal. The group agreed that an automated email confirmation capability is required for the initial release. They did not approve a five-minute delivery SLA, and they deferred SMS notifications to a possible future release. The exact event that should trigger a confirmation remains unresolved: vendor payment acceptance versus confirmation of internal billing posting.
+
+DISCUSSION DETAILS
+1. Current-state pain point [00:03:10]
+   - Customers sometimes receive no confirmation email after using the hosted payment portal.
+   - Billing Operations receives follow-up calls and manually checks payment records.
+   - The current volume of missed confirmations has not yet been measured.
+
+2. Email notification requirement [00:08:35]
+   - Automated payment confirmation email is mandatory for the initial release.
+   - The team wants the message to include a confirmation reference, payment amount, and payment date.
+   - Displaying the full account number in the email is not permitted; masking requirements need confirmation from Security.
+
+3. Trigger event and integration dependency [00:13:20]
+   - The portal can report a payment as accepted, but an internal billing batch may post it later.
+   - The team has not decided whether email should be sent at vendor acceptance or after internal posting.
+   - Integration Engineering will document which status events are available.
+
+4. Timing and reliability [00:18:45]
+   - Billing Operations proposed delivery within five minutes.
+   - Product Owner said five minutes is a target for evaluation, not an approved SLA.
+   - The team wants failed delivery attempts to be logged and visible to support staff; retry limits remain undefined.
+
+5. SMS and scope [00:24:05]
+   - Customer Experience suggested SMS because some customers prefer mobile alerts.
+   - Product Owner explicitly deferred SMS from the initial release.
+   - Future SMS would require consent and preference-management rules.
+
+DECISIONS
+- D1 [00:08:35] Approved: Automated email confirmation is in scope for release 1.
+- D2 [00:24:50] Approved: SMS notifications are out of scope for release 1; may be reconsidered later.
+- D3 [00:19:30] Not approved: A five-minute email delivery SLA is still under discussion.
+- D4 [00:15:10] Open: The event that triggers the confirmation email is not yet decided.
+
+ACTION ITEMS / NEXT STEPS
+- Michael (Billing Operations): Estimate monthly customer inquiries about missing confirmations. Due Dec 15.
+- Alex (Integration Engineering): Identify available payment-status events and their timing. Due Dec 17.
+- Jennifer (QA): Draft test scenarios for success, rejection, duplicates, and delayed posting. Due Dec 18.
+- Priya (Customer Experience): Propose customer-facing email content and account-masking requirements. Due Dec 18.
+- Sarah (Product Owner): Confirm the email trigger decision and timing target after integration review. Due Dec 19.
+
+OPEN QUESTIONS
+- Q1: Which status event authorizes sending a confirmation: vendor acceptance or internal posting?
+- Q2: What is the approved delivery-time target or SLA?
+- Q3: How many times should a failed email be retried, and what happens after final failure?
+- Q4: Which account-identifying details are permitted in the email?
+- Q5: How should the application handle duplicate status events to prevent duplicate emails?
+
+CONDENSED TIMESTAMPED TRANSCRIPT EXCERPTS
+[Timestamps are offsets from the start of the 30-minute meeting; excerpts are illustrative, not complete verbatim transcription.]
+
+[00:00:22] Sarah (Product Owner): Thanks, everyone. Today we're clarifying what release one needs for payment confirmations, not choosing a technology yet.
+
+[00:03:10] Michael (Billing Operations): We still receive calls from customers who paid through the hosted portal but never saw a confirmation email. Our staff has to look up the payment manually.
+
+[00:05:42] Priya (Customer Experience): From the customer's perspective, they need confidence the payment went through. I'd like us to make the confirmation message easier to understand.
+
+[00:08:35] Sarah (Product Owner): Automated email confirmation is a must-have for the initial release. That part is approved.
+
+[00:10:18] Priya (Customer Experience): The email should contain the confirmation reference, amount, and date. We should avoid displaying a complete account number.
+
+[00:12:06] Jennifer (QA): I need clarity on the trigger. When someone clicks Pay, that doesn't necessarily mean the payment was successfully processed.
+
+[00:13:20] Alex (Integration Engineer): We can get a vendor acceptance status, but internal billing posting can happen later in the batch. They're not the same event.
+
+[00:15:10] Sarah (Product Owner): Let's leave the trigger decision open until Alex confirms what status information is available. Please don't document vendor acceptance as an approved trigger.
+
+[00:17:25] Michael (Billing Operations): Could we send the email within five minutes? That would really help reduce calls.
+
+[00:19:30] Sarah (Product Owner): Five minutes sounds like a reasonable goal to evaluate, but it's not approved as an SLA. We need to understand the technical dependencies first.
+
+[00:21:05] Jennifer (QA): We also need to test duplicate events, delayed posting, failed emails, and cases where a payment is rejected.
+
+[00:22:40] Alex (Integration Engineer): We should capture an event identifier so retries don't generate two confirmation emails for one payment.
+
+[00:24:05] Priya (Customer Experience): Some customers would rather receive SMS. Could we include it in the first release?
+
+[00:24:50] Sarah (Product Owner): No. SMS is out of scope for release one. We can revisit it after email confirmations are working and we understand consent requirements.
+
+[00:27:12] Michael (Billing Operations): If delivery fails, our support team needs some way to see the failure instead of waiting for the customer to call.
+
+[00:28:34] Jennifer (QA): I'll put together positive, negative, and recovery test cases, but we need decisions on retries and on the actual payment-confirmation trigger.
+
+[00:29:42] Sarah (Product Owner): Great. Release one includes automated email confirmations. The trigger and delivery SLA are open, and SMS is deferred. Let's record those distinctions clearly.

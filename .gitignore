@@ -1,0 +1,15 @@
+# Python-generated files
+__pycache__/
+*.pyc
+.venv/
+
+# API keys and secrets
+.env
+.env.*
+!.env.example
+
+# Generated AI outputs
+outputs/
+
+# VS Code configuration
+.vscode/
