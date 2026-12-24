@@ -1,0 +1,205 @@
+{
+  "meeting_title": "Payment Confirmation Modernization - Requirements Discovery",
+  "requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "title": "Automated payment confirmation email for release 1",
+      "description": "The solution must send an automated payment confirmation email as part of the initial release.",
+      "status": "confirmed",
+      "evidence_quote": "“Automated email confirmation is a must-have for the initial release. That part is approved.”",
+      "source_timestamp": "00:08:35"
+    },
+    {
+      "requirement_id": "REQ-002",
+      "title": "Include key payment details in confirmation email",
+      "description": "The confirmation email should include a confirmation reference, payment amount, and payment date.",
+      "status": "proposed",
+      "evidence_quote": "“The email should contain the confirmation reference, amount, and date.”",
+      "source_timestamp": "00:10:18"
+    },
+    {
+      "requirement_id": "REQ-003",
+      "title": "Mask account-identifying information in email",
+      "description": "The confirmation email must not display a complete account number; masking requirements require further confirmation from Security.",
+      "status": "proposed",
+      "evidence_quote": "“We should avoid displaying a complete account number.”",
+      "source_timestamp": "00:10:18"
+    },
+    {
+      "requirement_id": "REQ-004",
+      "title": "Confirmation trigger event to be determined",
+      "description": "The event that triggers the confirmation email is unresolved; vendor acceptance and internal billing posting are under consideration, and no approved trigger has been selected.",
+      "status": "unclear",
+      "evidence_quote": "“Let's leave the trigger decision open until Alex confirms what status information is available. Please don't document vendor acceptance as an approved trigger.”",
+      "source_timestamp": "00:15:10"
+    },
+    {
+      "requirement_id": "REQ-005",
+      "title": "Log failed email deliveries for support visibility",
+      "description": "Failed email delivery attempts should be logged and visible to support staff.",
+      "status": "proposed",
+      "evidence_quote": "“If delivery fails, our support team needs some way to see the failure instead of waiting for the customer to call.”",
+      "source_timestamp": "00:27:12"
+    },
+    {
+      "requirement_id": "REQ-006",
+      "title": "Prevent duplicate confirmation emails from duplicate status events",
+      "description": "The solution should capture an event identifier so retries or duplicate status events do not generate more than one confirmation email for a single payment.",
+      "status": "proposed",
+      "evidence_quote": "“We should capture an event identifier so retries don't generate two confirmation emails for one payment.”",
+      "source_timestamp": "00:22:40"
+    }
+  ],
+  "user_stories": [
+    {
+      "story_id": "US-001",
+      "summary": "Send automated payment confirmation email for release 1",
+      "user_story": "As a customer, I want to receive an automated payment confirmation email after my payment is processed, so that I have confidence my payment went through.",
+      "acceptance_criteria": [
+        "Given a payment confirmation event is received, when the process runs, then an email confirmation is sent automatically.",
+        "Given release 1 is deployed, when a qualifying payment event occurs, then the customer receives an email confirmation without manual intervention."
+      ],
+      "priority": "High",
+      "linked_requirement_ids": [
+        "REQ-001"
+      ]
+    },
+    {
+      "story_id": "US-002",
+      "summary": "Include core payment details in confirmation email",
+      "user_story": "As a customer, I want the confirmation email to include key payment details, so that I can verify the transaction easily.",
+      "acceptance_criteria": [
+        "Given a payment confirmation email is generated, when the message is created, then it includes a confirmation reference, payment amount, and payment date."
+      ],
+      "priority": "Unassigned",
+      "linked_requirement_ids": [
+        "REQ-002"
+      ]
+    },
+    {
+      "story_id": "US-003",
+      "summary": "Protect account information in confirmation email",
+      "user_story": "As a customer, I want my account information to be protected in the confirmation email, so that sensitive details are not exposed.",
+      "acceptance_criteria": [
+        "Given a confirmation email is generated, when account-identifying information would otherwise be included, then the full account number is not displayed."
+      ],
+      "priority": "Unassigned",
+      "linked_requirement_ids": [
+        "REQ-003"
+      ]
+    },
+    {
+      "story_id": "US-004",
+      "summary": "Record failed email deliveries for support review",
+      "user_story": "As a support staff member, I want failed confirmation email deliveries to be logged and visible, so that I can investigate issues without waiting for customer calls.",
+      "acceptance_criteria": [
+        "Given an email delivery attempt fails, when the system processes the failure, then the failure is logged and available for support staff to view."
+      ],
+      "priority": "Unassigned",
+      "linked_requirement_ids": [
+        "REQ-005"
+      ]
+    },
+    {
+      "story_id": "US-005",
+      "summary": "Avoid duplicate confirmation emails",
+      "user_story": "As a billing operations or support user, I want duplicate status events to not create duplicate confirmation emails, so that customers receive only one confirmation per payment.",
+      "acceptance_criteria": [
+        "Given the system receives duplicate status events for the same payment, when processing occurs, then only one confirmation email is generated for that payment."
+      ],
+      "priority": "Unassigned",
+      "linked_requirement_ids": [
+        "REQ-006"
+      ]
+    }
+  ],
+  "uat_test_cases": [
+    {
+      "test_id": "TC-001",
+      "story_id": "US-001",
+      "linked_requirement_ids": [
+        "REQ-001"
+      ],
+      "test_type": "positive",
+      "title": "Automated confirmation email is sent for a qualifying payment event",
+      "preconditions": "A payment confirmation event is available for processing and email delivery is enabled.",
+      "steps": [
+        "Submit or simulate a qualifying payment confirmation event.",
+        "Allow the confirmation process to run.",
+        "Check the customer email inbox or delivery log."
+      ],
+      "expected_result": "An automated payment confirmation email is sent without manual intervention."
+    },
+    {
+      "test_id": "TC-002",
+      "story_id": "US-002",
+      "linked_requirement_ids": [
+        "REQ-002"
+      ],
+      "test_type": "positive",
+      "title": "Confirmation email includes required payment details",
+      "preconditions": "A payment confirmation email is generated.",
+      "steps": [
+        "Generate a confirmation email for a payment.",
+        "Review the email content."
+      ],
+      "expected_result": "The email contains a confirmation reference, payment amount, and payment date."
+    },
+    {
+      "test_id": "TC-003",
+      "story_id": "US-003",
+      "linked_requirement_ids": [
+        "REQ-003"
+      ],
+      "test_type": "negative",
+      "title": "Full account number is not displayed in confirmation email",
+      "preconditions": "A payment confirmation email is generated and the account number exists in the source data.",
+      "steps": [
+        "Generate a confirmation email for a payment with account data available.",
+        "Review the email content for account-identifying information."
+      ],
+      "expected_result": "The full account number is not displayed in the email."
+    },
+    {
+      "test_id": "TC-004",
+      "story_id": "US-004",
+      "linked_requirement_ids": [
+        "REQ-005"
+      ],
+      "test_type": "negative",
+      "title": "Failed email delivery is logged for support visibility",
+      "preconditions": "Email delivery is configured to fail or an invalid delivery condition is simulated.",
+      "steps": [
+        "Trigger a confirmation email.",
+        "Force or simulate a delivery failure.",
+        "Check the support-visible logs or status screen."
+      ],
+      "expected_result": "The failed delivery attempt is logged and visible to support staff."
+    },
+    {
+      "test_id": "TC-005",
+      "story_id": "US-005",
+      "linked_requirement_ids": [
+        "REQ-006"
+      ],
+      "test_type": "negative",
+      "title": "Duplicate status events do not create duplicate emails",
+      "preconditions": "A payment has an associated event identifier and duplicate status events can be submitted.",
+      "steps": [
+        "Submit the first payment status event.",
+        "Submit a duplicate status event for the same payment.",
+        "Check the email notifications sent for the payment."
+      ],
+      "expected_result": "Only one confirmation email is generated for the payment."
+    }
+  ],
+  "open_questions": [
+    "Which status event authorizes sending a confirmation: vendor acceptance or internal posting?",
+    "What is the approved delivery-time target or SLA?",
+    "How many times should a failed email be retried, and what happens after final failure?",
+    "Which account-identifying details are permitted in the email?",
+    "How should the application handle duplicate status events to prevent duplicate emails?",
+    "What exact support visibility is required for failed email deliveries (for example, log location, status screen, or alerting)?",
+    "Should the requirement to avoid displaying a complete account number be expanded into an approved masking standard?"
+  ]
+}

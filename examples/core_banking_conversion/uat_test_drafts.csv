@@ -1,0 +1,29 @@
+﻿test_id,story_id,linked_requirement_ids,test_type,title,preconditions,steps,expected_result,review_status,review_comments
+TC-001,US-001,REQ-001,negative,Ambiguous person match is not automatically merged,A test dataset contains two person profiles with conflicting birth dates or taxpayer identifiers.,"1. Run the conversion matching process against the test dataset.
+2. Review the match output for the conflicting profiles.
+3. Check the review queue or exception list.",The profiles are not automatically merged and appear for authorized business review with evidence retained.,Pending Review,
+TC-002,US-002,REQ-004,positive,Deposit account retains ownership and treatment after conversion,"A test deposit account has an owner, authorized role, balance, hold, and dividend treatment defined in the source data.","1. Convert the deposit account.
+2. Open the converted account in the target environment.
+3. Compare source and target attributes.","The converted account preserves the correct owner, authorized role, balance, hold, and dividend treatment.",Pending Review,
+TC-003,US-003,"REQ-005, REQ-009",negative,Shared address does not grant unauthorized account access,A test user shares an address with another person but is not an owner or authorized signer on the account.,"1. Log in as the test user in digital banking.
+2. Search for the other person's account.
+3. Attempt to view or transact on the account.",The user cannot view or transact on the account unless a verified role provides authorization.,Pending Review,
+TC-004,US-004,REQ-006,positive,Migrated open loan preserves payment terms and next due date,"A test open loan exists with principal, accrued interest, contractual payment amount, next due date, and payment application rules.","1. Convert the loan record.
+2. Review the converted loan details.
+3. Trigger or simulate a scheduled payment according to the approved terms.","The converted loan retains the key balances and payment terms, and the scheduled payment follows the approved loan behavior.",Pending Review,
+TC-005,US-005,"REQ-007, REQ-008",boundary,Payment crossing cutover posts once and reconciles correctly,A scheduled payment is set to initiate before cutover and post during the switch window.,"1. Initiate the payment before the cutover window.
+2. Perform the cutover handling process.
+3. Review both ledger records and the reconciliation trail.","The payment is posted once only, is not missing from either ledger, and the reconciliation trail shows the correct outcome.",Pending Review,
+TC-006,US-006,"REQ-009, REQ-005",negative,Digital banking hides unauthorized related accounts,A test user has a verified role on one account and a household or relationship connection to another account without authorization.,"1. Log in as the test user.
+2. Review visible accounts and available functions.
+3. Attempt to access the unauthorized related account.","Only authorized accounts and functions are visible, and the unauthorized related account remains inaccessible.",Pending Review,
+TC-007,US-007,REQ-011,positive,Requirement ID is traceable into UAT scenario,A business requirement has been approved for test design.,"1. Create a draft UAT scenario.
+2. Record the originating requirement ID.
+3. Review the traceability matrix.",The UAT scenario references the correct requirement ID and appears in the traceability matrix.,Pending Review,
+TC-008,US-008,REQ-012,negative,Production member data is rejected in shared UAT materials,A shared discovery or UAT workbook contains production member identity data.,"1. Submit the workbook for review.
+2. Check the data against the approved masking or synthetic-data rule.",The workbook is rejected for shared use unless the sensitive data is replaced with approved masked or synthetic data.,Pending Review,
+TC-009,US-009,REQ-013,positive,"Member, person, and account identifiers remain distinct","A source record contains a membership identifier, a person identifier, and an account identifier.","1. Convert the source record.
+2. Inspect the target record and cross-reference fields.
+3. Attempt to use each identifier type to locate the record.",All three identifier types remain distinct and usable for their intended purpose without substitution.,Pending Review,
+TC-010,US-010,REQ-014,negative,Unapproved product term change is blocked,A legacy product mapping would alter a contractual term without separate approval.,"1. Attempt to apply the mapping.
+2. Review the approval status for the proposed change.",The unapproved change is not treated as an accepted conversion outcome and requires separate approval before implementation.,Pending Review,

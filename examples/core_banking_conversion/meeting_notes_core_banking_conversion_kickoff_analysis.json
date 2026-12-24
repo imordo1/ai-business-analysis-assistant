@@ -1,0 +1,443 @@
+{
+  "meeting_title": "Core Banking Modernization | Fiserv Spectrum to Fiserv DNA | Program Kickoff",
+  "requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "title": "Do not automatically merge ambiguous person records",
+      "description": "The conversion process must not automatically merge ambiguous person records. Uncertain matches require review and evidence, especially when identifiers conflict or household/address similarity is the only indicator.",
+      "status": "confirmed",
+      "evidence_quote": "\"We are not automatically merging ambiguous person records.\"",
+      "source_timestamp": "09:12"
+    },
+    {
+      "requirement_id": "REQ-002",
+      "title": "Shared discovery and decision tracking approach",
+      "description": "Use one shared process inventory and one issue-and-decision log across all eight pillars, with the central requirements and decision register maintained by Jordan.",
+      "status": "confirmed",
+      "evidence_quote": "\"Yes, approved as our documentation approach. Jordan will maintain the central requirements and decision register\"",
+      "source_timestamp": "09:17"
+    },
+    {
+      "requirement_id": "REQ-003",
+      "title": "No unexplained financial differences at go-live",
+      "description": "Conversion readiness must not allow unexplained differences in member funds or financial control totals. Exact tolerance and signoff ownership remain to be approved.",
+      "status": "confirmed",
+      "evidence_quote": "\"The principle is confirmed: no unexplained differences in member funds or financial control totals can be waived informally.\"",
+      "source_timestamp": "09:28"
+    },
+    {
+      "requirement_id": "REQ-004",
+      "title": "Preserve in-scope deposit account ownership and financial treatment",
+      "description": "In-scope deposit accounts must retain correct owners, authorized account roles, balances, holds, and fee or dividend treatment after conversion.",
+      "status": "confirmed",
+      "evidence_quote": "\"Deposits requires in-scope accounts to retain their correct owners, authorized account roles, balances, holds, and fee or dividend treatment after conversion.\"",
+      "source_timestamp": "09:35"
+    },
+    {
+      "requirement_id": "REQ-005",
+      "title": "Account roles must reflect verified legal relationships",
+      "description": "Account relationships and access entitlements must reflect the verified role. Shared address or household status cannot be used as proof of ownership.",
+      "status": "confirmed",
+      "evidence_quote": "\"Account relationships and access entitlements must reflect the verified role; shared address or household status cannot be used as proof of ownership.\"",
+      "source_timestamp": "09:38"
+    },
+    {
+      "requirement_id": "REQ-006",
+      "title": "Preserve open loan balances and payment behavior",
+      "description": "For migrated open loans, preserve outstanding principal, accrued interest, contractual payment amount, next due date, and payment application rules, and validate that future scheduled payments behave according to approved loan terms.",
+      "status": "confirmed",
+      "evidence_quote": "\"For every migrated open loan, the correct outstanding principal, accrued interest, contractual payment amount, next due date, and payment application rules must be preserved.\"",
+      "source_timestamp": "09:43"
+    },
+    {
+      "requirement_id": "REQ-007",
+      "title": "Prevent duplicate or missed in-flight payments during cutover",
+      "description": "Payments scheduled or in-flight during cutover must not be duplicated or lost. The handling method is not yet decided.",
+      "status": "confirmed",
+      "evidence_quote": "\"My requirement is no duplicate debit and no missing payment.\"",
+      "source_timestamp": "09:48"
+    },
+    {
+      "requirement_id": "REQ-008",
+      "title": "Provide reconciliation trail for cutover payments",
+      "description": "Finance requires a reconciliation trail so debits do not post in both ledgers or neither ledger, including suspense ownership and aging if temporary suspense is used.",
+      "status": "confirmed",
+      "evidence_quote": "\"Finance needs a reconciliation trail so the debit doesn't land in both ledgers or neither ledger.\"",
+      "source_timestamp": "09:50"
+    },
+    {
+      "requirement_id": "REQ-009",
+      "title": "Maintain protected account visibility by verified role in digital channels",
+      "description": "Digital banking access must be limited to accounts and functions authorized for the person's verified role. Existing usernames, re-enrollment, and external-transfer payee migration are unresolved.",
+      "status": "confirmed",
+      "evidence_quote": "\"digital access after conversion must be limited to accounts and functions authorized for that person's verified role.\"",
+      "source_timestamp": "10:00"
+    },
+    {
+      "requirement_id": "REQ-010",
+      "title": "Preserve correct service handling and readiness for branch and contact center",
+      "description": "Branch and support staff must be able to find a member, identify the correct account, post an allowed transaction, and explain what changed, with training, updated procedures, and first-day readiness support.",
+      "status": "proposed",
+      "evidence_quote": "\"Staff need the ability to find a member, identify the correct account, post an allowed transaction, and explain what changed.\"",
+      "source_timestamp": "10:02"
+    },
+    {
+      "requirement_id": "REQ-011",
+      "title": "Require traceability from requirement to test coverage",
+      "description": "Use a shared matrix linking business requirements to design or mapping decisions and then to UAT scenarios; each test must specify the requirement it validates.",
+      "status": "confirmed",
+      "evidence_quote": "\"Let's use one shared matrix that ties a business requirement to design or mapping decisions and then to UAT scenarios.\"",
+      "source_timestamp": "10:09"
+    },
+    {
+      "requirement_id": "REQ-012",
+      "title": "Use approved masked or synthetic data in shared discovery and UAT",
+      "description": "Only approved masked or synthetic member data may be used in shared discovery and UAT examples; production extracts require separate secure transfer and access approval.",
+      "status": "confirmed",
+      "evidence_quote": "\"only approved masked or synthetic member data may be used in the shared discovery and UAT examples.\"",
+      "source_timestamp": "10:39"
+    },
+    {
+      "requirement_id": "REQ-013",
+      "title": "Preserve identity and cross-references across member, person, and account identifiers",
+      "description": "Member identifier, person identifier, and account identifier must all be preserved as distinct cross-references to support servicing and investigation; one must not substitute for another.",
+      "status": "confirmed",
+      "evidence_quote": "\"A membership identifier, a person identifier, and an account identifier answer different questions.\"",
+      "source_timestamp": "10:43"
+    },
+    {
+      "requirement_id": "REQ-014",
+      "title": "Do not change existing product terms or member financial position without approval",
+      "description": "Conversion must not create unapproved changes to existing product terms, legal ownership, or member financial position. Any intentional change requires separate approval and communication review.",
+      "status": "confirmed",
+      "evidence_quote": "\"no unapproved changes to existing product terms, legal ownership, or member financial position as a byproduct of conversion.\"",
+      "source_timestamp": "10:49"
+    }
+  ],
+  "user_stories": [
+    {
+      "story_id": "US-001",
+      "summary": "Control ambiguous person record matching during conversion",
+      "user_story": "As a business reviewer, I want ambiguous person matches routed to review instead of being automatically merged, so that identity exceptions are resolved with evidence and protected from incorrect consolidation.",
+      "acceptance_criteria": [
+        "Given two person profiles have conflicting identity data, when the conversion process evaluates them, then they are not automatically merged.",
+        "Given a match is uncertain, when it is identified, then it is placed into a review queue for authorized business review.",
+        "Given a person record is reviewed, when the decision is made, then evidence of the review is retained."
+      ],
+      "priority": "High",
+      "linked_requirement_ids": [
+        "REQ-001"
+      ]
+    },
+    {
+      "story_id": "US-002",
+      "summary": "Preserve deposit account ownership and treatment in conversion",
+      "user_story": "As a deposits business owner, I want in-scope deposit accounts to retain owners, authorized roles, balances, holds, and fee or dividend treatment, so that account servicing and financial outcomes remain correct after conversion.",
+      "acceptance_criteria": [
+        "Given an in-scope deposit account is converted, when the target record is created, then the correct owner and authorized roles are preserved.",
+        "Given a deposit account has balances, holds, or fee/dividend treatment, when it is converted, then those attributes are carried forward in accordance with approved mapping.",
+        "Given a converted deposit account is reviewed, when comparing source and target, then the ownership and financial treatment are consistent."
+      ],
+      "priority": "High",
+      "linked_requirement_ids": [
+        "REQ-004",
+        "REQ-014"
+      ]
+    },
+    {
+      "story_id": "US-003",
+      "summary": "Enforce verified relationship-based account access",
+      "user_story": "As a compliance or member services user, I want account access and entitlements to reflect verified roles only, so that household similarity does not grant improper ownership or access.",
+      "acceptance_criteria": [
+        "Given a person is an authorized signer but not a joint owner, when access is evaluated, then the person is not treated as a joint owner.",
+        "Given two people share an address, when account access is evaluated, then shared address alone does not grant ownership or visibility.",
+        "Given an account relationship is verified, when access is granted, then it matches the verified role."
+      ],
+      "priority": "High",
+      "linked_requirement_ids": [
+        "REQ-005",
+        "REQ-009"
+      ]
+    },
+    {
+      "story_id": "US-004",
+      "summary": "Preserve open loan payment terms and scheduled behavior",
+      "user_story": "As a lending business owner, I want migrated open loans to preserve key balances and payment terms, so that borrowers continue to be serviced according to the approved loan agreement after conversion.",
+      "acceptance_criteria": [
+        "Given an open loan is migrated, when the target record is validated, then principal, accrued interest, contractual payment amount, and next due date are preserved.",
+        "Given a migrated open loan has payment application rules, when scheduled payments are processed, then the rules behave according to approved loan terms.",
+        "Given a loan is in scope for conversion, when post-conversion review is performed, then the loan terms and payment behavior remain consistent with the source agreement."
+      ],
+      "priority": "High",
+      "linked_requirement_ids": [
+        "REQ-006",
+        "REQ-014"
+      ]
+    },
+    {
+      "story_id": "US-005",
+      "summary": "Prevent duplicate or missed payments during cutover",
+      "user_story": "As a payments and finance stakeholder, I want in-flight and scheduled payments to be handled without duplication or loss during cutover, so that member transactions are completed accurately and can be reconciled.",
+      "acceptance_criteria": [
+        "Given a payment is initiated before cutover and posts during the switch, when cutover handling occurs, then the payment is processed only once.",
+        "Given a payment cannot post immediately, when the approved temporary handling is applied, then the payment is neither lost nor duplicated.",
+        "Given a cutover payment scenario is reconciled, when the ledger review is completed, then the transaction appears in the correct ledger once."
+      ],
+      "priority": "High",
+      "linked_requirement_ids": [
+        "REQ-007",
+        "REQ-008"
+      ]
+    },
+    {
+      "story_id": "US-006",
+      "summary": "Restrict digital account visibility to verified roles",
+      "user_story": "As a digital banking user, I want online and mobile visibility limited to accounts and functions authorized for my verified role, so that related relationships do not expose unauthorized account access.",
+      "acceptance_criteria": [
+        "Given a user has a verified role on one account but not another, when logging into digital banking, then only authorized accounts and functions are visible.",
+        "Given a user is related to another person in the household, when digital visibility is evaluated, then the unrelated accounts remain hidden unless explicitly authorized.",
+        "Given enrollment or payee handling is unresolved, when story validation is planned, then those items are treated as open decisions rather than assumed behavior."
+      ],
+      "priority": "High",
+      "linked_requirement_ids": [
+        "REQ-009",
+        "REQ-005"
+      ]
+    },
+    {
+      "story_id": "US-007",
+      "summary": "Establish traceable requirements-to-test linkage",
+      "user_story": "As a QA lead, I want each business requirement linked to design and UAT coverage, so that test execution can prove the intended business outcome and identify gaps.",
+      "acceptance_criteria": [
+        "Given a business requirement is approved for test design, when a UAT scenario is created, then the requirement ID is referenced.",
+        "Given a test case is drafted, when it is reviewed, then it identifies the specific requirement it validates.",
+        "Given a requirement is not ready for test design, when planning occurs, then it remains open and is not forced into UAT coverage."
+      ],
+      "priority": "Medium",
+      "linked_requirement_ids": [
+        "REQ-011"
+      ]
+    },
+    {
+      "story_id": "US-008",
+      "summary": "Use masked or synthetic data for shared discovery and UAT",
+      "user_story": "As a risk and QA stakeholder, I want shared discovery and UAT examples to use masked or synthetic data, so that sensitive member information is protected in non-production environments.",
+      "acceptance_criteria": [
+        "Given discovery or UAT examples are prepared, when data is selected, then only approved masked or synthetic data is used.",
+        "Given production extracts are needed, when transfer is requested, then a separate secure transfer and access approval is required.",
+        "Given shared materials are reviewed, when sensitive identity data appears, then it is rejected for use in the shared environment."
+      ],
+      "priority": "High",
+      "linked_requirement_ids": [
+        "REQ-012"
+      ]
+    },
+    {
+      "story_id": "US-009",
+      "summary": "Preserve distinct identifiers and cross-references",
+      "user_story": "As an integration or servicing analyst, I want member, person, and account identifiers preserved as distinct cross-references, so that downstream systems and investigation processes can resolve the correct record type.",
+      "acceptance_criteria": [
+        "Given a source record has a membership identifier, person identifier, and account identifier, when it is converted, then each identifier remains distinguishable.",
+        "Given an external system keys records on a legacy identifier, when the integration design is reviewed, then the cross-reference needed for that system is available.",
+        "Given an investigator searches for a record, when they use the wrong identifier type, then the system does not substitute another identifier as equivalent."
+      ],
+      "priority": "Medium",
+      "linked_requirement_ids": [
+        "REQ-013"
+      ]
+    },
+    {
+      "story_id": "US-010",
+      "summary": "Prevent unapproved changes to product terms and member financial position",
+      "user_story": "As a business owner, I want conversion to preserve existing product terms, legal ownership, and member financial position unless separately approved, so that conversion does not change contractual outcomes by accident.",
+      "acceptance_criteria": [
+        "Given a legacy product is converted, when the target product mapping is applied, then unapproved changes to terms are not introduced.",
+        "Given legal ownership or member financial position would change, when the conversion rule is reviewed, then separate approval is required.",
+        "Given an intentional product change is proposed, when it is assessed, then communication review is included before implementation."
+      ],
+      "priority": "High",
+      "linked_requirement_ids": [
+        "REQ-014",
+        "REQ-004"
+      ]
+    }
+  ],
+  "uat_test_cases": [
+    {
+      "test_id": "TC-001",
+      "story_id": "US-001",
+      "linked_requirement_ids": [
+        "REQ-001"
+      ],
+      "test_type": "negative",
+      "title": "Ambiguous person match is not automatically merged",
+      "preconditions": "A test dataset contains two person profiles with conflicting birth dates or taxpayer identifiers.",
+      "steps": [
+        "Run the conversion matching process against the test dataset.",
+        "Review the match output for the conflicting profiles.",
+        "Check the review queue or exception list."
+      ],
+      "expected_result": "The profiles are not automatically merged and appear for authorized business review with evidence retained."
+    },
+    {
+      "test_id": "TC-002",
+      "story_id": "US-002",
+      "linked_requirement_ids": [
+        "REQ-004"
+      ],
+      "test_type": "positive",
+      "title": "Deposit account retains ownership and treatment after conversion",
+      "preconditions": "A test deposit account has an owner, authorized role, balance, hold, and dividend treatment defined in the source data.",
+      "steps": [
+        "Convert the deposit account.",
+        "Open the converted account in the target environment.",
+        "Compare source and target attributes."
+      ],
+      "expected_result": "The converted account preserves the correct owner, authorized role, balance, hold, and dividend treatment."
+    },
+    {
+      "test_id": "TC-003",
+      "story_id": "US-003",
+      "linked_requirement_ids": [
+        "REQ-005",
+        "REQ-009"
+      ],
+      "test_type": "negative",
+      "title": "Shared address does not grant unauthorized account access",
+      "preconditions": "A test user shares an address with another person but is not an owner or authorized signer on the account.",
+      "steps": [
+        "Log in as the test user in digital banking.",
+        "Search for the other person's account.",
+        "Attempt to view or transact on the account."
+      ],
+      "expected_result": "The user cannot view or transact on the account unless a verified role provides authorization."
+    },
+    {
+      "test_id": "TC-004",
+      "story_id": "US-004",
+      "linked_requirement_ids": [
+        "REQ-006"
+      ],
+      "test_type": "positive",
+      "title": "Migrated open loan preserves payment terms and next due date",
+      "preconditions": "A test open loan exists with principal, accrued interest, contractual payment amount, next due date, and payment application rules.",
+      "steps": [
+        "Convert the loan record.",
+        "Review the converted loan details.",
+        "Trigger or simulate a scheduled payment according to the approved terms."
+      ],
+      "expected_result": "The converted loan retains the key balances and payment terms, and the scheduled payment follows the approved loan behavior."
+    },
+    {
+      "test_id": "TC-005",
+      "story_id": "US-005",
+      "linked_requirement_ids": [
+        "REQ-007",
+        "REQ-008"
+      ],
+      "test_type": "boundary",
+      "title": "Payment crossing cutover posts once and reconciles correctly",
+      "preconditions": "A scheduled payment is set to initiate before cutover and post during the switch window.",
+      "steps": [
+        "Initiate the payment before the cutover window.",
+        "Perform the cutover handling process.",
+        "Review both ledger records and the reconciliation trail."
+      ],
+      "expected_result": "The payment is posted once only, is not missing from either ledger, and the reconciliation trail shows the correct outcome."
+    },
+    {
+      "test_id": "TC-006",
+      "story_id": "US-006",
+      "linked_requirement_ids": [
+        "REQ-009",
+        "REQ-005"
+      ],
+      "test_type": "negative",
+      "title": "Digital banking hides unauthorized related accounts",
+      "preconditions": "A test user has a verified role on one account and a household or relationship connection to another account without authorization.",
+      "steps": [
+        "Log in as the test user.",
+        "Review visible accounts and available functions.",
+        "Attempt to access the unauthorized related account."
+      ],
+      "expected_result": "Only authorized accounts and functions are visible, and the unauthorized related account remains inaccessible."
+    },
+    {
+      "test_id": "TC-007",
+      "story_id": "US-007",
+      "linked_requirement_ids": [
+        "REQ-011"
+      ],
+      "test_type": "positive",
+      "title": "Requirement ID is traceable into UAT scenario",
+      "preconditions": "A business requirement has been approved for test design.",
+      "steps": [
+        "Create a draft UAT scenario.",
+        "Record the originating requirement ID.",
+        "Review the traceability matrix."
+      ],
+      "expected_result": "The UAT scenario references the correct requirement ID and appears in the traceability matrix."
+    },
+    {
+      "test_id": "TC-008",
+      "story_id": "US-008",
+      "linked_requirement_ids": [
+        "REQ-012"
+      ],
+      "test_type": "negative",
+      "title": "Production member data is rejected in shared UAT materials",
+      "preconditions": "A shared discovery or UAT workbook contains production member identity data.",
+      "steps": [
+        "Submit the workbook for review.",
+        "Check the data against the approved masking or synthetic-data rule."
+      ],
+      "expected_result": "The workbook is rejected for shared use unless the sensitive data is replaced with approved masked or synthetic data."
+    },
+    {
+      "test_id": "TC-009",
+      "story_id": "US-009",
+      "linked_requirement_ids": [
+        "REQ-013"
+      ],
+      "test_type": "positive",
+      "title": "Member, person, and account identifiers remain distinct",
+      "preconditions": "A source record contains a membership identifier, a person identifier, and an account identifier.",
+      "steps": [
+        "Convert the source record.",
+        "Inspect the target record and cross-reference fields.",
+        "Attempt to use each identifier type to locate the record."
+      ],
+      "expected_result": "All three identifier types remain distinct and usable for their intended purpose without substitution."
+    },
+    {
+      "test_id": "TC-010",
+      "story_id": "US-010",
+      "linked_requirement_ids": [
+        "REQ-014"
+      ],
+      "test_type": "negative",
+      "title": "Unapproved product term change is blocked",
+      "preconditions": "A legacy product mapping would alter a contractual term without separate approval.",
+      "steps": [
+        "Attempt to apply the mapping.",
+        "Review the approval status for the proposed change."
+      ],
+      "expected_result": "The unapproved change is not treated as an accepted conversion outcome and requires separate approval before implementation."
+    }
+  ],
+  "open_questions": [
+    "What are the approved matching criteria, exception workflow, and specific evidence requirements for ambiguous person record reviews?",
+    "Who is the authorized reviewer for identity exceptions, and what audit evidence must be retained?",
+    "What is the formal go/no-go tolerance for financial differences, and who must sign the reconciliation reports?",
+    "Which deposit product exceptions, if any, require separate product-by-product mapping decisions beyond the stated preservation requirement?",
+    "What is the approved handling method for in-flight or scheduled payments during cutover: old core posting, queue-and-replay, or another approach?",
+    "What suspense account owner and aging rule will govern temporarily held cutover payments, if suspense is used?",
+    "What are the formal digital banking rules for username preservation, re-enrollment, and external-transfer payee migration?",
+    "What is the final policy for scheduled transfers during cutover: stop, queue, or another approved approach?",
+    "What account-number preservation and historical data conversion rules are approved for the project?",
+    "What are the retention periods, privacy controls, BSA/AML dependencies, sanctions screening, and fraud control requirements for legacy data?",
+    "What are the exact readiness criteria and signoff thresholds for go-live across operations, risk, finance, and support?",
+    "Which interface-by-interface dependencies, failure handling, and restart/replay behaviors are approved for integrated systems?",
+    "What product-specific lending rules apply to late fees, partial payments, and external servicer histories?"
+  ]
+}

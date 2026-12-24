@@ -1,0 +1,7 @@
+﻿requirement_id,story_id,test_id,coverage_status
+REQ-001,US-001,TC-001,Test Draft Linked
+REQ-002,US-002,TC-002,Test Draft Linked
+REQ-003,US-003,TC-003,Test Draft Linked
+REQ-004,,,No User Story
+REQ-005,US-004,TC-004,Test Draft Linked
+REQ-006,US-005,TC-005,Test Draft Linked

@@ -1,0 +1,176 @@
+SYNTHETIC MEETING NOTES — TRAINING AND PORTFOLIO EXAMPLE
+Meeting: Core Banking Modernization | Fiserv Spectrum to Fiserv DNA | Program Kickoff
+Organization: Pine Harbor Community Credit Union (FICTIONAL)
+Date: January 13, 2027 (FICTIONAL)
+Time: 9:00 AM–11:15 AM Pacific
+Format: Hybrid program kickoff; edited conversational transcript with timestamps
+Purpose: Align business and technology teams on why the credit union is converting cores, the eight business pillars, initial discovery work, proposed requirements, risks, ownership, and next steps.
+
+IMPORTANT: All names, discussions, decisions, dates, and commitments below are invented for training. This is not a Rogue Credit Union transcript or a record from any actual credit union, Fiserv client, or recruiting engagement. The scenario is informed by general core-conversion practices but does not assert that the illustrated procedures are built-in Fiserv DNA features.
+
+PARTICIPANTS (ALL FICTIONAL)
+- Elena Park — Executive Sponsor, Chief Operations Officer
+- Maya Patel — Program Manager
+- Jordan Ellis — Lead Business Systems Analyst / cross-pillar coordination
+- Priya Nair — Enterprise Architect / Core Technology Lead
+- Daniel Ross — Vendor Implementation Liaison (illustrative Fiserv project role)
+- Ravi Shah — Data Conversion & Integration Lead
+- Tessa Morgan — Pillar Lead, Member Services
+- Nolan Brooks — Pillar Lead, Deposits
+- Olivia Chen — Pillar Lead, Lending
+- Marco Alvarez — Pillar Lead, Payments & Cards
+- Sofia Reed — Pillar Lead, Digital Banking
+- Grace Kim — Pillar Lead, Branch & Support
+- Evan Foster — Pillar Lead, Finance & Accounting
+- Leila Hassan — Pillar Lead, Risk & Compliance
+- Hannah Cole — QA / UAT Lead
+
+MEETING TRANSCRIPT
+
+[09:00] Maya (Program Manager): Thanks, everybody. I know some of you came straight from the morning operations huddle. This is the business kickoff for moving our core processing from Fiserv Spectrum to Fiserv DNA. Today isn't a design-signoff meeting. We're trying to agree on the working approach, identify who owns what, and hear the biggest operational concerns before the detailed workshops start. We have eight business pillars, and Jordan will connect requirements across them.
+
+[09:02] Elena (Executive Sponsor): The reason we're doing this is not just to replace software. We want a more consistent view of the person and their relationships, fewer workarounds for staff, and reliable service across channels. I'm going to say this early: protecting member funds and access comes before any convenience improvement. We will not declare success simply because a data load finishes.
+
+[09:04] Priya (Core Technology): Spectrum has been our system of record for member, deposit, loan, and transaction information. DNA's person-centric approach changes how we think about relationships between people, memberships, and accounts. That does not automatically tell us how our particular products, joint ownership, or permissions should map. Those are business decisions with technical consequences.
+
+[09:06] Tessa (Member Services): That's exactly my first concern. One person can have a primary membership, appear as joint owner on another member's checking, and have an authorized-signer relationship somewhere else. In Spectrum, staff often search by membership number first. We cannot just treat every record sharing a name and mailing address as the same person.
+
+[09:08] Jordan (Lead BSA): Let me restate the key business problem: a person-centered view could bring related records together, but only when the identity and relationship are supported by evidence. We need to separate the rule for matching people from the rule for granting someone access to an account. Those are different requirements. Tessa, is the proposal to automatically consolidate suspected duplicate people records?
+
+[09:09] Tessa: No, absolutely not. I want a review queue for uncertain matches. If two profiles look similar but have conflicting birth dates or taxpayer identifiers, no automatic merge. And if a household shares an address, that doesn't imply joint ownership.
+
+[09:11] Leila (Risk & Compliance): I agree with that limitation. We should explicitly prohibit automatic merging of ambiguous person records during conversion. Only an authorized business reviewer should decide those cases, and we need to retain evidence of the review. I approve that as a business control for this project; the detailed matching criteria still need a workshop.
+
+[09:12] Elena: Confirmed. We are not automatically merging ambiguous person records. Please capture who approves exceptions and the audit evidence we need as open design items. I'm not approving any specific matching algorithm today.
+
+[09:14] Maya: Good. Let's clarify the structure. The eight business pillars for our working plan are Member Services, Deposits, Lending, Payments & Cards, Digital Banking, Branch & Support, Finance & Accounting, and Risk & Compliance. These are our internal ownership groups, not vendor modules or a claim about how another credit union organized its team.
+
+[09:16] Jordan: I propose one process inventory and one issue-and-decision log shared across the pillars, rather than eight separate documents that don't reconcile. Each lead owns their business rules and signoff, but when an account-ownership rule affects online access, both Member Services and Digital Banking need to agree. Can everyone work with that?
+
+[09:17] Maya: Yes, approved as our documentation approach. Jordan will maintain the central requirements and decision register, and the pillar leads remain accountable for confirming their own rules. Priya and Ravi will review technical dependencies; Hannah will build traceability from requirements into test coverage. We still need formal signoff assignments by process, not just by department.
+
+[09:19] Daniel (Vendor Liaison): For orientation, a typical conversion includes current-state discovery, field and product mapping, target-state configuration, trial conversions, reconciliation, integration testing, business UAT, cutover rehearsal, production conversion, and stabilization. We can't assume dates, specific tools, or a supported data mapping until the joint planning and contract reviews are complete.
+
+[09:21] Maya: Finance asked me yesterday whether we're committing to an October go-live. That's a planning placeholder, not an approved date. We need the vendor plan, holiday and statement cycles, and at least one successful rehearsal before we can responsibly recommend a cutover weekend.
+
+[09:23] Evan (Finance & Accounting): Thank you. A tentative date has already appeared on a slide, and people are treating it as real. Please label it tentative everywhere. We have month-end close and quarter-end dependencies. Also, how are we validating the ledger when account structures and product codes change?
+
+[09:25] Jordan: I have two separate questions there: the cutover decision criteria, and the reconciliation rules. Evan, what must Finance see before recommending go-live? We can capture the criteria now without pretending the tolerances are decided.
+
+[09:26] Evan: At minimum, I need trial balance agreement, mapped general-ledger categories, and documented explanations for any differences between the Spectrum extract and the DNA load. I don't want totals only; product and account-level exceptions matter. We can propose zero unexplained financial differences as a go/no-go principle, but I need to confirm the formal threshold and reporting format with the controller.
+
+[09:28] Elena: The principle is confirmed: no unexplained differences in member funds or financial control totals can be waived informally. The exact go/no-go tolerance and who signs each report must come back for approval. Nobody should infer that an unexplained variance of even a dollar is acceptable because the schedule is tight.
+
+[09:30] Ravi (Data Conversion): Let's discuss what enters the initial mapping inventory. Active members, open deposit accounts, open consumer loans, their ownership relationships, balances, and required transaction history are the starting candidates. But closed products, charged-off loans, historical images, notes, and legal holds need separate scope decisions. I'm not treating today's inventory as the final conversion scope.
+
+[09:32] Nolan (Deposits): Deposits also needs joint owners, beneficiaries where applicable, holds, fee waivers, dividend calculation methods, dormant indicators, and share-account restrictions. Some records have a product code we've kept for years, but the actual member treatment depends on an override. If we map just the product code, we'll lose that exception.
+
+[09:34] Jordan: Can we agree on a requirement to preserve the effective ownership, restrictions, and financial position of every in-scope deposit account, with mapping details to be reviewed? We can distinguish the business outcome from how DNA is configured.
+
+[09:35] Nolan: Yes. Deposits requires in-scope accounts to retain their correct owners, authorized account roles, balances, holds, and fee or dividend treatment after conversion. The field-level mappings remain proposed until we inspect source data and target configuration.
+
+[09:36] Tessa: One addition: owner and authorized signer are not interchangeable. If a person is an authorized signer but not a joint owner, a relationship view must not silently upgrade their legal ownership. That's both a member service and a compliance problem.
+
+[09:38] Leila: Confirmed as a control requirement. Account relationships and access entitlements must reflect the verified role; shared address or household status cannot be used as proof of ownership. We'll need negative test scenarios where a person must not see or transact on someone else's account.
+
+[09:40] Olivia (Lending): From lending, the biggest risk is money moving incorrectly after conversion. We need principal, accrued interest, maturity, next due date, delinquency status, and payment instructions to reconcile. We also have loans serviced by outside partners. I'm not ready to say which of those histories are moving to DNA and which remain in a separate system.
+
+[09:42] Jordan: Which items are absolutely required for an open loan on day one, assuming it's in scope? I'm asking about the member outcome, not a table mapping.
+
+[09:43] Olivia: For every migrated open loan, the correct outstanding principal, accrued interest, contractual payment amount, next due date, and payment application rules must be preserved. We also need to validate that future scheduled payments behave according to the approved loan terms. I confirm the required outcome, but we haven't approved how external servicer records will be handled.
+
+[09:45] Marco (Payments & Cards): Payments is where a lot of other decisions collide. We have incoming ACH, outgoing ACH, card authorizations that settle later, recurring transfers, and bill-pay instructions. A transaction might be accepted before the cutoff and posted after it. We cannot simply say 'everything processes normally' without defining the in-flight handling.
+
+[09:47] Maya: We have to be explicit about cutoffs and contingencies. What's the first concrete scenario we should use for discovery?
+
+[09:48] Marco: Say a fictional member has a $150 automatic loan payment scheduled for Friday night. The member's checking is on Spectrum when the debit is initiated, but the posting cycle happens during the switch. We have to decide whether the item posts on the old core, is held and replayed once, or is handled by another approved method. My requirement is no duplicate debit and no missing payment. The technical strategy is not chosen.
+
+[09:50] Evan: And whichever core posts it, Finance needs a reconciliation trail so the debit doesn't land in both ledgers or neither ledger. If the amount is in a suspense account temporarily, we need an owner and aging rule. We cannot approve the suspense process today.
+
+[09:52] Marco: One more issue: a vendor told us card authorizations should be 'fine' through the weekend. That isn't enough. We need a confirmed processor dependency map for card authorizations, settlements, ATM, bill pay, and ACH; the cutover window may be different for each. Please don't mark any card availability commitment as confirmed.
+
+[09:54] Priya: Agreed. For integrations we need a source-target inventory with interface owner, schedule, authentication method, upstream/downstream dependencies, failure notification, and restart or replay behavior. We will work with the vendor to validate supported designs rather than assume Spectrum and DNA expose identical interfaces.
+
+[09:56] Sofia (Digital Banking): My team needs to understand how account relationships affect online and mobile visibility. Some members log in under a primary membership and see joint checking, but not a spouse's separate savings. If the new person view is richer, that's not permission to expose every related account. We'll need role-based positive and negative tests.
+
+[09:58] Tessa: That's our most important overlap. I want to avoid a design where household members become one view by default. The person-based model should reduce duplicate identity work, not erase the distinctions between legal account relationships.
+
+[10:00] Sofia: I confirm that digital access after conversion must be limited to accounts and functions authorized for that person's verified role. Whether we preserve existing usernames, require re-enrollment, or migrate external-transfer payees is not decided. We shouldn't write a test case claiming no re-enrollment until the digital provider confirms the approach.
+
+[10:02] Grace (Branch & Support): Staff need the ability to find a member, identify the correct account, post an allowed transaction, and explain what changed. But I want to push back on the phrase 'same screen and steps.' We are changing the platform. The requirement is correct service and reasonable handling time, not identical clicks. We need training, updated procedures, and a plan for the first business day.
+
+[10:04] Maya: Can you own the current-state inventory for branch and contact center workflows? Examples: cash deposit, withdrawal, loan payoff, stop payment, exception hold, address change, joint account inquiry. For kickoff we're not approving a new teller procedure.
+
+[10:05] Grace: Yes. I'll provide the top ten high-volume tasks and the known exception procedures by next Wednesday. I want the BSA to map the as-is path, mark which steps depend on Spectrum, and bring the proposed DNA to-be path back to the business for review. Please include a member-service escalation procedure in the readiness work.
+
+[10:07] Hannah (QA/UAT): We should separate technical conversion checks from business acceptance. A record count matching doesn't prove a member sees the correct account or that a loan payment posts once. For each high-risk process, I want the requirement ID, source mapping rule, expected business outcome, test data, tester, defect, retest, and signoff evidence.
+
+[10:09] Jordan: That aligns with the traceability approach. Let's use one shared matrix that ties a business requirement to design or mapping decisions and then to UAT scenarios. We must not assume a test covers every requirement on a story merely because the story is linked. Each test needs the specific requirement it validates.
+
+[10:11] Hannah: Approved for UAT planning. We also need positive cases, negative permission cases, boundary conditions, and cross-system end-to-end cases. Test execution status should remain separate from draft test design. My team will propose a severity rubric; severity definitions and entry/exit thresholds are not approved today.
+
+[10:13] Ravi: Trial loads should be repeatable and leave us with an exception report, but a trial conversion won't be useful unless the source snapshot and mappings are versioned. I suggest at least two trial loads followed by a full rehearsal. That's a proposal, not the test plan yet. We need the vendor to confirm the feasible sequence and environment access.
+
+[10:15] Olivia: For lending tests, let's include a payment that crosses a due-date boundary and a partial payment. But don't assume how late fees are calculated. Different products have different contractual rules. I can get the policy and servicing team to clarify which are in scope.
+
+[10:16] Nolan: And for deposits, please include joint accounts, restricted shares, holds that span the cutoff, and dividend accrual across the conversion date. We need to know whether account numbers are preserved. Some people have been saying they definitely will be; I have not seen an approved answer.
+
+[10:18] Daniel: I can't confirm account-number preservation or whether all history can be converted based on this meeting. That depends on the approved mapping, conversion design, and product decisions. Let's keep that question open and obtain a written response through the vendor workstream.
+
+[10:20] Leila: Risk also needs retention and access rules for legacy data, including audit records and historical member communications. We must review privacy, BSA/AML monitoring dependencies, sanctions screening, and fraud controls with their owners. I'm not approving specific regulatory interpretations or record-retention periods in this kickoff; those need policy and counsel review.
+
+[10:22] Jordan: Let's do a quick ownership recap. I will lead discovery workshops with the eight pillar leads, capture current-state workflows, build a draft requirements register, and track decisions and dependencies. Ravi owns field mapping and technical reconciliation design with Priya. Hannah owns test strategy and the traceability approach. Each pillar lead must confirm its own business outcomes; the PM will escalate unresolved cross-pillar conflicts.
+
+[10:24] Maya: Before we talk dates, I'd like each lead to identify one primary SME and one backup. We also need existing procedure documents, data dictionaries, product catalogs, external interface inventories, and known reconciliation reports. Does next Wednesday work as the first collection checkpoint?
+
+[10:26] Grace: For branch workflows, yes. But please don't treat the documents as accurate just because they're in the shared drive. Some have not been updated since we changed how exceptions are approved.
+
+[10:27] Jordan: Good point. The workshop output should distinguish what the documentation says from what staff actually do. For undocumented workarounds, I'll capture the trigger, actor, business rule, exception path, and source system; we'll have the pillar lead confirm before calling it a requirement.
+
+[10:29] Elena: I approve the first discovery checkpoint for next Wednesday, January 20. Every pillar will name a primary and backup SME and supply available process and system documentation. Lack of a document is a gap, not an excuse to manufacture a rule. Maya, you own tracking completion.
+
+[10:31] Evan: On Finance's deliverables, I'll bring the Spectrum reconciliation reports, chart-of-accounts mapping, and a list of posting and settlement cycles. We need to reconcile by control category as well as totals. Please mark the final acceptance thresholds as pending controller approval.
+
+[10:33] Marco: Payments will supply ACH and card settlement calendars, the bill-pay vendor contacts, and the batch/interface inventory. I want to call out one unresolved disagreement: some teams want to stop all scheduled transfers during the cutover, and others want them to queue. We need an approved policy and member communication plan. Neither option is approved.
+
+[10:35] Sofia: Digital can supply our account visibility rules, enrollment flow, and external-transfer dependency map. I also want a fraud review of any new account-linking behavior. We should not automatically grant access simply because the converted person profile is linked to the relationship.
+
+[10:37] Tessa: Member Services will provide duplicate-profile examples, but they must be de-identified or fabricated before entering any general test environment. I do not want a real member's identity details copied into a shared spreadsheet for convenience.
+
+[10:39] Leila: Confirmed: only approved masked or synthetic member data may be used in the shared discovery and UAT examples. Production extracts need a separate secure transfer and access approval. We need to document who can see sensitive source-to-target mappings and who can approve identity exceptions.
+
+[10:41] Ravi: Technically, we can structure mapping work around source field, source business meaning, target field, transformation rule, default, owner, example, exception logic, and validation evidence. I am suggesting that template; I have not received the target specification yet, so none of the field mappings should be marked complete.
+
+[10:43] Jordan: I'll use that template in the workshops and also capture where there is no one-to-one mapping. A membership identifier, a person identifier, and an account identifier answer different questions. We need to preserve cross-references for investigation and servicing without treating one as a substitute for the others.
+
+[10:45] Priya: And the integration teams need to know whether external systems key their records on old membership number, account number, or customer identity. If we change a key, the downstream system may still send yesterday's value. We'll need an agreed cross-reference and error-handling design, not just a one-time conversion file.
+
+[10:47] Nolan: One more thing. There are legacy products that aren't sold anymore but have active balances. Product mapping cannot silently change their terms just because the closest DNA product is different. Deposits needs to approve those conversion rules product by product.
+
+[10:49] Elena: Correct. This is a conversion, not an opportunity to change contractual terms without authorization. The principle is confirmed: no unapproved changes to existing product terms, legal ownership, or member financial position as a byproduct of conversion. Any intentional change needs its own approval and communication review.
+
+[10:51] Hannah: I'd like to schedule a small end-to-end scenario design session once the initial inventories are in. We can use fictional members with a single checking account, a joint checking relationship, a separate savings account, and a loan payment crossing the cutoff. That would let us validate the tricky joins among Member Services, Deposits, Lending, Payments, Digital, and Finance.
+
+[10:53] Jordan: Good suggestion. Let's label those as proposed test scenarios, not completed UAT cases. We still need verified business outcomes for the unresolved items. I'll track which requirements are ready for test design versus which need a business decision first.
+
+[10:55] Maya: We're running short on time. I want to make sure the kickoff isn't interpreted as approval of a full conversion plan. Today we've confirmed the ownership approach, the initial discovery checkpoint, and a few foundational controls. The conversion scope, timeline, vendor dependencies, and signoff thresholds remain open.
+
+[10:57] Daniel: For the vendor side, my first actions will be to request the data-conversion planning artifacts, environment assumptions, interface inventory template, and mock-conversion planning calendar. I'll route the questions about account numbers, history, and supported integration methods for documented responses. Nothing in this meeting commits the vendor to a date or capability.
+
+[10:59] Leila: I also need us to distinguish the technical rollback plan from the business continuity plan. If the trial load fails, we can rework mapping and run it again. During live cutover, decisions about reopening branches, reprocessing in-flight transactions, member communications, and any fallback operations are much more constrained. Those policies are still to be drafted.
+
+[11:01] Grace: And reopening branch doors is not the same thing as being ready to serve members. We need teller workstation readiness, access, job aids, trained frontline support, and a controlled way to report issues. I don't want the go/no-go checklist to be just a server status report.
+
+[11:03] Elena: Agreed. Readiness will be judged across member access, financial integrity, operations, risk controls, and support, not only a technical cutover milestone. We're not setting the exact criteria today. Maya will bring a draft decision framework to steering committee after the pillar workshops.
+
+[11:05] Maya: Let me read the action items back. By January 20, the eight pillars nominate primary and backup SMEs and provide available documents. Jordan starts the current-state and requirement workshops. Ravi and Priya compile data and integration inventories and design the mapping template. Hannah prepares a draft traceability and UAT approach. Evan defines the reconciliation questions with the controller. Daniel returns the vendor clarification list. Leila coordinates privacy and control review. Did I miss anything?
+
+[11:07] Marco: Add a payments-specific decision log for cutoffs, duplicate handling, and pending settlements. I don't want those buried in a technical spreadsheet where they look like implementation details rather than member-impacting policies.
+
+[11:08] Jordan: I'll put them in the central register, tagged Payments and Finance, with decision owner and evidence. They won't be promoted to confirmed requirements just because a solution was suggested. We'll use one place to track the question and all affected pillars.
+
+[11:10] Maya: Final call: the tentative cutover month remains only a placeholder, the scope inventory is not final, and our next meeting is a discovery workshop planning session. I'll send the recap and document links this afternoon. Thanks, everyone.
+
+[11:11] Elena: Thanks. The test for us is whether the right person can access the right account, the wrong person cannot, transactions and balances reconcile, and staff can support members safely on day one. Keep those outcomes visible as we move into the detailed work.
+
+END OF SYNTHETIC MEETING NOTES

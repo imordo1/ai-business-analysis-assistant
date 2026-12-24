@@ -1,0 +1,27 @@
+﻿test_id,story_id,linked_requirement_ids,test_type,title,preconditions,steps,expected_result,review_status,review_comments
+TC-001,US-001,REQ-002,positive,Create a case from web form and agent entry,The CRM pilot configuration is active and test users have access to the web form and agent case entry form.,"1. Submit a valid case through the web form.
+2. Create a case manually using the agent entry form.","In both channels, a case is created successfully in the existing CRM.",Pending Review,
+TC-002,US-002,"REQ-004, REQ-006, REQ-025",negative,Reject missing required fields and prohibited sensitive values,The case intake form is available for testing with synthetic data.,"1. Submit a case without one of the required fields.
+2. Submit a case containing a prohibited sensitive value.
+3. Review the validation response.","The system blocks the invalid submission, shows validation feedback, and does not accept prohibited sensitive content.",Pending Review,
+TC-003,US-003,REQ-007,positive,Route each approved category to the correct queue,Queue mappings for the pilot categories are configured in the CRM.,"1. Create a case with category Billing.
+2. Create a case with category Account Access.
+3. Create a case with category General Inquiry.
+4. Create a case with category Other.",Each case is routed to the approved destination queue for its selected category.,Pending Review,
+TC-004,US-003,REQ-008,negative,Retain case when routing cannot resolve destination,A routing failure condition is available in the test environment.,"1. Create a valid case while the destination queue mapping is unavailable or disabled.
+2. Observe the system response.","The submission is not silently discarded, and the case remains retained for fallback handling.",Pending Review,
+TC-005,US-004,"REQ-009, REQ-018",positive,Authorized agent reassigns category and audit history records the change,An authorized agent account exists and a case is available for reassignment.,"1. Open an existing case.
+2. Change the category using the authorized agent account.
+3. Save the case and review the audit history.","The case is reassigned according to the new category, and the audit history records the actor, time, and changed field.",Pending Review,
+TC-006,US-005,REQ-010,negative,Do not auto-merge suspected duplicate cases,Two cases with similar details exist in the test environment.,"1. Trigger the duplicate scenario during intake or review.
+2. Observe whether the system merges or deletes either case.",The system does not automatically merge or delete the suspected duplicate cases.,Pending Review,
+TC-007,US-006,"REQ-012, REQ-013, REQ-024, REQ-026",positive,Send acknowledgment only after successful case creation,The web case submission is available and the email service is configured for test notifications.,"1. Submit a valid web case.
+2. Confirm the case is created successfully.
+3. Review the acknowledgment email content.","An acknowledgment email is sent only after successful creation, and it includes the case reference and a neutral receipt message without sensitive content.",Pending Review,
+TC-008,US-006,"REQ-024, REQ-026",negative,Do not send false success when web case creation fails,A case creation failure scenario can be simulated.,"1. Submit a web case while forcing the case creation to fail.
+2. Observe the customer-facing response and support visibility.","The customer is not told the case was successfully created, and the failed notification path does not remove any successfully created case.",Pending Review,
+TC-009,US-007,"REQ-020, REQ-022",positive,View daily open case report in CRM,Open cases exist across multiple categories and queues.,"1. Open the pilot reporting view in the CRM.
+2. Review the open case counts displayed.",The report is available in the CRM and shows daily open case counts by category and queue.,Pending Review,
+TC-010,US-008,REQ-019,boundary,Execute UAT with synthetic test data only,UAT environment is available and synthetic test records are prepared.,"1. Load or create test cases using synthetic data.
+2. Run selected positive and negative test scenarios.
+3. Verify no real member records are used.","UAT can be completed using synthetic or masked data only, with no real member information loaded into the test environment.",Pending Review,

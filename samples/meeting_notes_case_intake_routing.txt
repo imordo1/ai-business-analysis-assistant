@@ -1,0 +1,211 @@
+SYNTHETIC MEETING RECORD — TRAINING / DEMONSTRATION ONLY
+Project: Member Service Case Intake & Routing Pilot
+Organization: Northstar Member Services (fictional)
+Meeting date: December 15, 2026
+Meeting type: Discovery workshop / Release 1 scope and requirements
+Duration: Approximately 31 minutes
+Source: Automatically generated meeting notes and machine transcript; not reviewed or approved.
+Attendees: Leah (Business Systems Analyst / facilitator), Maya (Operations Manager / business owner), Eli (Service Supervisor), Ravi (CRM Engineer), Priya (Security Analyst), Nina (QA Lead), Chloe (Reporting Analyst)
+
+AUTO-GENERATED MEETING SUMMARY (DRAFT — MAY CONTAIN ERRORS)
+The team discussed standardizing web and agent-created service cases in the existing CRM. Tentative action areas included intake requirements, four case categories, queue routing, customer acknowledgments, duplicate identification, audit tracking, supervisory reporting, and test preparation. The summary suggests an automatic email-to-case workflow and a four-hour response SLA may be part of the first release. A five-minute acknowledgment delivery target was discussed. Security and identity rules were not finalized. Participants requested human review before anything is submitted to the development queue.
+
+AUTO-GENERATED KEY POINTS / PROPOSED DECISIONS (UNVERIFIED)
+- Standardize web and agent-entered case creation in the existing CRM.
+- Use Billing, Account Access, General Inquiry, and Other categories.
+- Route cases based on selected category; consider text-based automation later.
+- Send a minimal email acknowledgment containing the new case reference.
+- Consider a five-minute email delivery target.
+- Duplicate handling, identification, and security need further definition.
+- Report open case volumes by category and queue.
+- Four-hour initial-response SLA was mentioned as a possible target. (Verify against transcript.)
+
+ACTION ITEMS (AUTO-CAPTURED; OWNER/TIMING TO VERIFY)
+- Ravi: Confirm CRM queue IDs, web integration design, event history behavior, and notification failure options.
+- Priya: Review field restrictions, identifier rules, role matrix, and acknowledgment template.
+- Chloe: Define open status mapping and estimate duplicate volume baseline.
+- Nina: Draft positive, negative, and boundary UAT scenarios, highlighting unresolved assumptions.
+- Leah: Draft requirements, user stories, evidence references, and unresolved questions for business review.
+- Maya: Review pilot scope and readiness criteria after follow-up items are resolved.
+
+TRANSCRIPT
+Auto-caption notice: This transcript contains natural speech, false starts, interruptions, and possible recognition errors. Timestamps indicate the start of each utterance; short pauses and overlapping speech are not individually transcribed. This is not a verbatim certified record.
+
+[00:00:00] Leah (BSA): Okay, I'm starting the recording. Thanks, everyone. Uh, today is about the member service case intake pilot, not the whole customer service transformation. Maya, could you give us the actual pain point?
+[00:00:12] Maya (Operations Manager): Sure. So agents create cases in different ways, and web inquiries get copied into our CRM by hand. Sometimes they go into a shared spreadsheet first. We can't reliably tell who owns what.
+[00:00:26] Eli (Service Supervisor): And, um, there are days when two agents work the same request. Someone sees an email, somebody else sees the website form, and both start researching it.
+[00:00:38] Leah (BSA): When you say email, do you mean email as a formal intake channel, or emails forwarded by agents? I want to distinguish today's process from what we plan to build.
+[00:00:51] Eli (Service Supervisor): Today it's both, unfortunately. I forward them sometimes. The future workflow probably should pull emails in automatically, but I don't think that's phase one. Sorry, I'm jumping ahead.
+[00:01:03] Ravi (CRM Engineer): Right, and the CRM already has a Case object, but not everybody populates it the same way. We're not proposing a new CRM system. We'd configure the current one.
+[00:01:15] Maya (Operations Manager): Exactly. For this pilot, I want consistent case creation and a clear place for work to land. The rest is nice to have until we know the basics work.
+[00:01:27] Leah (BSA): Let me read back that boundary. We're improving how cases are created and routed inside our existing CRM, with no replacement of the CRM itself. Is that a fair description?
+[00:01:40] Maya (Operations Manager): Yes. That's the goal. I don't want the scope to somehow become, you know, replace our contact center or rewrite the website.
+[00:01:50] Nina (QA Lead): Before we get specific, are we considering all service requests or just selected request types? That changes which tests we can reasonably design for the pilot.
+[00:02:02] Maya (Operations Manager): Selected request types. Billing questions, account-access help, and general inquiries. There is an other category too, but that should go through manual review.
+[00:02:12] Leah (BSA): Okay. Four categories with other as the exception path. I'm noting that as your proposed set for the pilot. Are those categories final today?
+[00:02:22] Maya (Operations Manager): Yes, those four categories are approved for the pilot. We can rename labels later if a usability review shows problems, but that's the approved set.
+[00:02:33] Priya (Security Analyst): And one early reminder. A case description could contain sensitive information because users type all kinds of things. Please don't assume we can freely store or redistribute everything entered.
+[00:02:46] Leah (BSA): Understood. I'll keep security and privacy as explicit review items. Let's move into exactly which channels create the initial cases.
+[00:02:55] Leah (BSA): Maya, for release one, which channels do you want the CRM to accept through this standardized process?
+[00:03:02] Maya (Operations Manager): The website contact form and cases entered by service agents. Those two are approved. Let's not wait for automated email-to-case, because that integration has its own backlog.
+[00:03:13] Eli (Service Supervisor): Just to confirm, agents still have to be able to record a phone call manually, right? That's what I mean by agent-entered.
+[00:03:23] Maya (Operations Manager): Yes, a phone inquiry can become an agent-entered case. That does not mean we're integrating the telephone system for this pilot.
+[00:03:33] Ravi (CRM Engineer): Good. The agent console can create a case through a standard form. The web form is an external submission that would call an existing CRM endpoint after validation.
+[00:03:45] Leah (BSA): And for the record, automatic ingestion from a shared service mailbox is not part of the pilot, even though the current process uses that mailbox?
+[00:03:55] Maya (Operations Manager): Correct. Email-to-case automation is out of scope for release one. Agents may still manually enter information that arrived by email, but nothing should silently ingest that inbox.
+[00:04:06] Eli (Service Supervisor): For required fields, I'd like category, short description, contact preference, and at least one way to identify the person. Though, uh, I'm not sure if member ID is always available.
+[00:04:19] Ravi (CRM Engineer): We should separate member identification from contact detail. Some web users won't know their member number, and our form shouldn't reject everything just because that is blank.
+[00:04:31] Maya (Operations Manager): Agreed. For the pilot, category, short summary, and preferred contact method are required. I approve those three. We need a separate rule for identity matching.
+[00:04:42] Leah (BSA): Let's capture that carefully. Three mandatory fields are approved. Whether a member identifier or contact detail is mandatory still needs a decision, correct?
+[00:04:52] Maya (Operations Manager): Yes. I'd like a way to follow up, obviously, but don't mark the exact identity rule as approved. We need the compliance and web teams to weigh in.
+[00:05:04] Priya (Security Analyst): We should not put full Social Security numbers, payment card details, or passwords into any of these fields. That's a firm security requirement, not optional guidance.
+[00:05:15] Eli (Service Supervisor): Can agents at least enter the last four digits of an account number? It helps them find the right person when someone calls from a different number.
+[00:05:27] Priya (Security Analyst): Maybe, but not as a blanket rule yet. Last four digits by themselves can still create issues depending on context. I'll confirm what the policy allows in the new case form.
+[00:05:40] Ravi (CRM Engineer): Our API can reject empty required fields. But if the user selects email as the preferred contact method, we need to know whether an email address must be present and properly formatted.
+[00:05:53] Maya (Operations Manager): That sounds logical, um, but let's call it proposed. I want the service process owner to approve the contact-field matrix rather than guessing it in this meeting.
+[00:06:04] Leah (BSA): Okay. No assumptions about conditional mandatory fields. I'll document the approved base fields and carry the contact-field validation rules as an open question.
+[00:06:14] Leah (BSA): Moving to routing. When a case enters the CRM, how should the system decide which team receives it?
+[00:06:22] Eli (Service Supervisor): Billing goes to the Billing Support queue, account access to the Access Support queue, and general inquiries to our General Service queue. Other goes to triage.
+[00:06:34] Ravi (CRM Engineer): Sorry, did you say cash queue for billing? The auto-caption here says cash cue. I need the exact CRM queue names for configuration.
+[00:06:44] Eli (Service Supervisor): No, case queue, not cash queue. Specifically Billing Support. We have a queue called Billing Support today, and Access Support is another queue.
+[00:06:54] Maya (Operations Manager): Let's approve that category mapping for pilot use: Billing Support, Access Support, General Service, and Triage for Other. We can define queue IDs during configuration.
+[00:07:05] Leah (BSA): Good. This is a confirmed routing rule. What should happen if the CRM can't find the destination queue or the mapping is accidentally disabled?
+[00:07:16] Ravi (CRM Engineer): We could return an error to the website, but then the customer might resubmit. I'd prefer the case be retained in a safe exception queue with an alert.
+[00:07:28] Eli (Service Supervisor): I like that, but someone needs to own that queue. We don't currently have a staffed technical exceptions queue. I can't promise my supervisors will monitor one without discussing workload.
+[00:07:40] Maya (Operations Manager): I approve that we must not silently discard a submission when routing fails. The particular exception queue and alert recipient are still to be determined.
+[00:07:51] Nina (QA Lead): So one accepted business outcome is retain the case even when routing fails, while implementation details for the fallback remain unresolved. We should test both creation and failure paths.
+[00:08:03] Leah (BSA): Exactly. Also, should cases automatically route based on words in the free-text description if the category is missing or obviously wrong?
+[00:08:13] Eli (Service Supervisor): That could be helpful. For example, if someone writes 'locked out' but selects general, you'd ideally recognize it and send it to Access Support.
+[00:08:24] Ravi (CRM Engineer): We can look at machine classification later. That's a different capability. Rules based on the selected category are straightforward, and text classification is less predictable.
+[00:08:34] Maya (Operations Manager): Agreed. No AI auto-classification in this pilot. We use the explicitly selected category, and agents can correct categories manually after reviewing the case.
+[00:08:44] Leah (BSA): I want to confirm that last part. Is manual category reassignment approved, or is it merely a suggestion for how the team might operate?
+[00:08:54] Maya (Operations Manager): Approved. Authorized service agents must be able to correct the category and have the case reassigned accordingly. We should record who made that change.
+[00:09:05] Priya (Security Analyst): And that ability must be limited by role. We should not assume any website user can edit or re-route a submitted case after it's created.
+[00:09:16] Leah (BSA): Understood. We'll revisit permissions in the security section because the specific roles and access matrix haven't been signed off.
+[00:09:24] Leah (BSA): Let's talk about duplicate cases. Eli raised that as a major source of wasted time. What would qualify as a duplicate?
+[00:09:33] Eli (Service Supervisor): If the same person submits the same billing question two or three times, we might end up with three cases. We need a warning to the agent before they work it.
+[00:09:46] Ravi (CRM Engineer): We could compare member identifier, category, and creation window. Say, uh, a twenty-four-hour window. But that depends on the identity rule we haven't settled.
+[00:09:57] Maya (Operations Manager): I don't want the system to automatically merge cases in the pilot. We could accidentally combine two separate issues just because they're from the same member.
+[00:10:09] Leah (BSA): Can we mark no automatic merging as a confirmed scope decision for release one?
+[00:10:15] Maya (Operations Manager): Yes. Absolutely. No auto-merge and no automatic deletion of suspected duplicates. A false match would be worse than a little extra work.
+[00:10:24] Nina (QA Lead): Would the warning be part of the initial pilot, or should we test manual detection only? We need to know what behavior is committed.
+[00:10:34] Eli (Service Supervisor): My preference is a visible duplicate warning. Maybe it shows the existing case number. But, um, I don't know the technical effort or how accurate the matching will be.
+[00:10:47] Ravi (CRM Engineer): We don't have a stable member key for web submissions yet. Matching on email could misidentify shared family inboxes. Matching on full names would be even messier.
+[00:10:59] Maya (Operations Manager): Then let's defer duplicate warnings until we've reviewed the identity options. I support investigating it, but please don't call the warning approved for this release.
+[00:11:09] Leah (BSA): Recording: no auto-merging is approved as a restriction; duplicate warning remains proposed or deferred pending identity design. Any objection?
+[00:11:17] Eli (Service Supervisor): No objection. Although I'd like it on the backlog because the duplicate workload is a big deal for my team, especially on Mondays.
+[00:11:27] Priya (Security Analyst): I also don't want the warning to expose an existing member's case details to someone who hasn't been verified. The data exposure risk needs separate assessment.
+[00:11:38] Ravi (CRM Engineer): That is fair. Another possibility is a behind-the-scenes duplicate flag shown only to authenticated agents, but again, no commitment until we know what data we can compare.
+[00:11:50] Leah (BSA): Should we capture a success metric around duplicate handling for later, even if the actual detection feature isn't in scope?
+[00:11:59] Maya (Operations Manager): Yes, baseline duplicate case volumes would be useful. Chloe can check whether the current reporting data is reliable enough to estimate them.
+[00:12:08] Chloe (Reporting Analyst): I can take that action. Just don't promise a precise reduction target yet. We haven't agreed how to identify duplicates in the historical data.
+[00:12:18] Leah (BSA): Okay, measurable baseline is an action item, not an approved system feature or a committed savings number.
+[00:12:26] Leah (BSA): For web-submitted cases, should customers receive confirmation that the request was recorded?
+[00:12:32] Maya (Operations Manager): Yes. An acknowledgment email for web cases is required in the pilot, as long as an email address is supplied and permitted for use. That's approved.
+[00:12:43] Eli (Service Supervisor): Could it include the case number, too? People call back and ask what happened, and agents struggle to find the original record.
+[00:12:52] Maya (Operations Manager): Yes, include the case reference number and a neutral message saying we received the inquiry. Don't promise a resolution date until we've agreed an SLA.
+[00:13:03] Priya (Security Analyst): The email must not include the full free-text description, credentials, account numbers, or other sensitive content. A minimal acknowledgment is the safer approach.
+[00:13:13] Leah (BSA): Let me state that: web acknowledgment email with a case reference, provided the contact information supports it; no sensitive description in the notification. Are those approved requirements?
+[00:13:25] Maya (Operations Manager): Yes to both. Priya, I assume the exact wording and approved template still needs your review before anything is released.
+[00:13:34] Priya (Security Analyst): Correct. Content limits are approved in principle. The final template requires review; I haven't seen the final copy or sender configuration.
+[00:13:43] Ravi (CRM Engineer): A technical detail: sending the email when the website posts the submission is different from sending it after the CRM saves the case. If the save fails, an early email could claim we received something we didn't.
+[00:13:58] Nina (QA Lead): Right. I'd expect acknowledgment only after successful creation. Is that the rule we're approving, or do we need a separate decision?
+[00:14:08] Maya (Operations Manager): Let's approve after successful case creation. Do not send a positive acknowledgment if no case record was created. That's the behavior customers would reasonably expect.
+[00:14:19] Leah (BSA): Great. What about timing? Eli's notes suggested within five minutes, but we haven't had a discussion of the notification service's capacity.
+[00:14:28] Eli (Service Supervisor): I said five, but that was a rough target. Honestly I was thinking, uh, immediate-ish. It wasn't an approved five-minute service level.
+[00:14:37] Ravi (CRM Engineer): The notification provider is usually fast, but network or queue conditions can delay it. We'd need measurable definitions and monitoring before setting a strict target.
+[00:14:48] Maya (Operations Manager): Agreed. Five minutes is a proposed goal for analysis, not a signed-off SLA. Please don't put 'must send within five minutes' into the acceptance criteria yet.
+[00:14:59] Leah (BSA): Understood. Do we need SMS acknowledgments? Our intake questionnaire mentions text messaging as a possible channel.
+[00:15:07] Maya (Operations Manager): Not in Release 1. SMS acknowledgments are out of scope for the pilot, even if the customer has a mobile number on file.
+[00:15:17] Eli (Service Supervisor): What about an email bounce or provider failure? Would we retry three times? Our current mailbox sometimes has delivery errors.
+[00:15:26] Ravi (CRM Engineer): We can retry, but three is just an example. We need to know whether the CRM or notification provider owns retries, and how failures appear in the support process.
+[00:15:38] Maya (Operations Manager): I don't approve a retry count today. We do need failures visible to support rather than silently disappearing. Ravi, bring options next week.
+[00:15:48] Leah (BSA): So failure visibility is a requirement, retry logic is unresolved, and five minutes remains a suggestion. I'll separate those in the notes.
+[00:15:58] Leah (BSA): Priya, let's go through permissions. At the moment, who should be allowed to read, reassign, and edit these cases?
+[00:16:06] Priya (Security Analyst): We need to apply least privilege. Agents should see cases assigned to their queues, and supervisors may need broader access. But I have not approved the exact role matrix.
+[00:16:18] Eli (Service Supervisor): Supervisors need cross-queue visibility for escalations. Sometimes Billing Support covers Access Support during a holiday, and we don't want the queue model to block service.
+[00:16:29] Priya (Security Analyst): That may be appropriate, but I need the list of roles and specific permissions. We shouldn't grant cross-queue access just because somebody says they're a supervisor.
+[00:16:40] Maya (Operations Manager): I agree with the principle. Let's treat the security role matrix as a release gate, and we won't invent an approved permission list today.
+[00:16:51] Leah (BSA): What about recording who changed category, owner, and status? Maya mentioned an audit trail earlier.
+[00:16:58] Maya (Operations Manager): That's required. The system must retain an audit history of material case changes: who made them, when, and what changed. I'm approving that.
+[00:17:08] Ravi (CRM Engineer): Our CRM has field history tracking, but there are retention and field-count limits. We should confirm whether those built-in capabilities cover every field we're asking for.
+[00:17:19] Nina (QA Lead): For UAT, I'll want cases showing an ownership change and a category change. We should verify both the visible result and that the audit event was recorded.
+[00:17:31] Priya (Security Analyst): Agreed on auditability. Don't assume the audit history can be exported to anyone. Access to logs is another controlled permission.
+[00:17:40] Chloe (Reporting Analyst): Will the audit event also include the previous value? Without an old and new value, investigating a reassignment is difficult.
+[00:17:49] Ravi (CRM Engineer): I think field history can show that, but let's confirm it in our environment rather than promising it. The requirement should capture the business need; the mechanism is still being assessed.
+[00:18:02] Leah (BSA): I'll record the approved outcome as traceable changes with actor, time, and changed field. Whether old values are available and how long logs are retained remain open.
+[00:18:14] Priya (Security Analyst): One more thing: test data must be synthetic or properly masked. Please don't load actual member information into a shared demonstration environment.
+[00:18:24] Maya (Operations Manager): Approved. We can test with fake cases. We don't need real member records to prove the routing and audit flow.
+[00:18:33] Nina (QA Lead): Thanks. I'll make sure our test-case drafts call out synthetic fixtures and don't include actual passwords, member IDs, or other secrets.
+[00:18:42] Leah (BSA): That's helpful. We also need a review of the website form's error messages so validation failures don't disclose private account information.
+[00:18:51] Leah (BSA): Chloe, what reporting do you need for the pilot? Let's separate mandatory operational visibility from dashboard enhancements.
+[00:18:59] Chloe (Reporting Analyst): At minimum, supervisors need a daily count of open cases by category and assigned queue. Right now everyone compiles that in spreadsheets.
+[00:19:09] Maya (Operations Manager): I approve that daily breakdown for the pilot. We need an operational report showing open case counts by category and queue, using the current CRM data.
+[00:19:21] Chloe (Reporting Analyst): Good. I'd also like average time to first response and a trend line by week, with a filter for who created the case.
+[00:19:31] Eli (Service Supervisor): That sounds useful, but average first response depends on whether we can reliably capture when the agent actually responded. We don't consistently record that today.
+[00:19:42] Ravi (CRM Engineer): Right. A case update isn't necessarily a first response to the member. We would need a definition and maybe another event field.
+[00:19:52] Maya (Operations Manager): Please leave first-response time as a future reporting candidate. I haven't approved that KPI or its calculation. The daily queue count is what we need initially.
+[00:20:03] Leah (BSA): And should the report be emailed automatically every morning, or would viewing it in the CRM be sufficient?
+[00:20:12] Chloe (Reporting Analyst): My preference is a scheduled email at about eight in the morning. But I need to confirm distribution groups, time zone, and whether there are any sensitive fields in the report.
+[00:20:25] Maya (Operations Manager): Let's not assume scheduled delivery is approved. A report accessible to supervisors in the CRM is enough for pilot. We can discuss subscriptions after privacy review.
+[00:20:36] Leah (BSA): Understood. What exactly does 'open case' mean? For example, are cases waiting on the member considered open?
+[00:20:44] Chloe (Reporting Analyst): I'd include New, Assigned, and Waiting on Member, but I need to check the actual statuses in the CRM configuration. We have some odd historical values.
+[00:20:55] Ravi (CRM Engineer): Yeah, 'Wait Member' and 'Waiting on Member' are both in one old dataset. The captions keep saying 'weight on member,' which is not the same thing.
+[00:21:07] Eli (Service Supervisor): Ha, yes. And sometimes agents put 'Resolved' when they meant 'Answered.' We should not use that as proof the member issue was fully resolved.
+[00:21:17] Maya (Operations Manager): Let's have Chloe document the status-to-open mapping. The high-level daily count is approved; the final status inclusion criteria are pending confirmation.
+[00:21:26] Leah (BSA): That gives us another open question and a data-quality risk for the report. We shouldn't make up the mapping in AI-generated requirements.
+[00:21:36] Chloe (Reporting Analyst): I'll produce the candidate definitions and sample data before the next review.
+[00:21:42] Nina (QA Lead): I want to walk through failure scenarios. Suppose the web form submits a case but the network connection times out. What does the customer see, and how do we avoid losing it?
+[00:21:56] Ravi (CRM Engineer): We could use a request identifier and check whether the CRM already created the record before retrying. That's standard integration practice, but we haven't designed our endpoint behavior yet.
+[00:22:08] Leah (BSA): Is the business requirement simply that submissions aren't lost and customers aren't told they're successful unless the case exists?
+[00:22:16] Maya (Operations Manager): Yes. No silent loss, and no false success. That's approved. The retry implementation and technical identifiers are for Ravi to propose.
+[00:22:25] Eli (Service Supervisor): If the customer clicks submit four times because the page spins, we might get four cases. Is that part of our duplicate concern, or a separate integration behavior?
+[00:22:37] Ravi (CRM Engineer): Related, but not identical. An idempotency key could stop repeated submission of the exact request; it won't identify two similar inquiries submitted on different days.
+[00:22:48] Nina (QA Lead): I would like negative tests for missing required fields, an invalid destination queue, and notification failure, plus a boundary test for unusually long summaries.
+[00:22:58] Leah (BSA): Do we have an approved length limit for the summary? I don't want a test case to quietly invent 255 characters if nobody decided that.
+[00:23:09] Ravi (CRM Engineer): The CRM field might be 255 characters, but the website could impose something else. I need to check the API constraints and accessibility requirements.
+[00:23:19] Maya (Operations Manager): Exactly. Long-text behavior needs investigation. For now, the business requirement is clear validation feedback when input is invalid, without silently discarding the text.
+[00:23:29] Priya (Security Analyst): And validation messages must not echo passwords or sensitive strings back to the browser. That's part of the privacy requirement.
+[00:23:38] Nina (QA Lead): What about a failed email after the case is created? The core case should remain available, even if the acknowledgment cannot be delivered.
+[00:23:48] Maya (Operations Manager): Yes. Notification failures must not delete a successfully created case. Support should be able to see that the acknowledgment failed.
+[00:23:57] Ravi (CRM Engineer): Do we want to requeue the email or alert a person? Either is possible. We should not commit to both before we know what the notification provider supports.
+[00:24:09] Leah (BSA): Okay. Approved outcomes are case persistence and failure visibility. The exact retry, alerting, and manual-recovery steps are open.
+[00:24:17] Nina (QA Lead): I'll mark those drafts as dependent on design decisions. I can outline test intent now, but not detailed pass-fail timing or a specific retry count.
+[00:24:28] Eli (Service Supervisor): Please include agent-assisted resubmission as a scenario for discussion. Our team will need a way to help if the website shows an error.
+[00:24:38] Maya (Operations Manager): As a scenario to investigate, yes. Not approved functionality yet; we need to decide whether the agent edits the existing case or creates a new one.
+[00:24:49] Leah (BSA): We should agree what the pilot is trying to prove. What would make you comfortable saying the first release is useful, even with some features deferred?
+[00:25:00] Maya (Operations Manager): A member can submit through the website, the case lands in the right queue, and a valid acknowledgment goes out after creation. Agents can create and reassign cases, and supervisors can see open volumes.
+[00:25:14] Eli (Service Supervisor): And I want agents to stop doing the spreadsheet copy-and-paste for these channels. If we still make everyone maintain two systems, we've missed the point.
+[00:25:25] Ravi (CRM Engineer): We'll need to confirm whether the website currently has a direct CRM connection or a middleware adapter. It affects the integration architecture, not necessarily the business acceptance criteria.
+[00:25:37] Leah (BSA): Okay. How will we measure improvement? We can count cases routed without manual intervention and compare that to the current baseline.
+[00:25:46] Chloe (Reporting Analyst): I can measure that after the CRM fields are defined, but we don't have a reliable baseline yet. Let's avoid an invented eighty-percent automation target.
+[00:25:57] Maya (Operations Manager): Agreed. I want a baseline and a proposed improvement target before sign-off, but nobody has approved a numerical performance commitment today.
+[00:26:07] Nina (QA Lead): Who signs off on the test design and who signs off on the actual pilot? Those are two different approval activities.
+[00:26:17] Maya (Operations Manager): Leah and the service lead review the requirements and test drafts. I will approve the pilot business scope and the release after we see UAT results. Priya handles security approval.
+[00:26:29] Leah (BSA): So an AI-generated draft isn't automatically approved because it appears in JSON. We need named humans to review the wording, traceability, and any unresolved dependencies.
+[00:26:40] Maya (Operations Manager): Exactly. And don't auto-create production Jira tickets from an unreviewed transcript. We can use drafted stories in backlog grooming, but humans have to check them first.
+[00:26:51] Eli (Service Supervisor): I'd also like a short training note for agents about what changes. Some agents use the case form daily, while others mostly answer calls and don't touch it often.
+[00:27:04] Maya (Operations Manager): Training is required before launch, but the exact format isn't agreed. A one-page quick reference might be sufficient, or we may need a short demo.
+[00:27:15] Leah (BSA): I'll capture training readiness as a release dependency, not necessarily a product feature. Any other launch controls we should include?
+[00:27:24] Priya (Security Analyst): Security review and synthetic test evidence. We need to confirm the access permissions and inspect the acknowledgment template before external members use it.
+[00:27:34] Nina (QA Lead): And positive and negative UAT outcomes should be reviewed. We don't yet have a signed test plan or a final list of edge cases.
+[00:27:44] Leah (BSA): I'll recap the decisions so we can correct anything I've misunderstood. Release one accepts web form and agent-entered cases, using the current CRM. Automated email mailbox ingestion is out of scope.
+[00:27:57] Maya (Operations Manager): Yes. That's accurate. Also the four pilot categories are approved: billing, account access, general inquiry, and other, with other going to manual triage.
+[00:28:07] Leah (BSA): We have three approved base fields: category, short summary, preferred contact method. Additional identity and conditional contact fields still need decisions.
+[00:28:16] Eli (Service Supervisor): Right. And please don't assume a missing member number means reject the request. Sometimes visitors don't have one. We need a workable follow-up path.
+[00:28:26] Leah (BSA): Category routing is approved, manual agent correction is approved, and any routing failure must retain the case. We still need the exception ownership and alert design.
+[00:28:37] Ravi (CRM Engineer): Yes. I'll investigate a fallback queue, identifier strategy, and what existing CRM permissions and field history can support.
+[00:28:45] Leah (BSA): Web acknowledgment after successful case creation is approved. It includes the case reference but not sensitive free text. Five-minute timing is only a proposed target.
+[00:28:56] Maya (Operations Manager): Correct. And no SMS in the pilot. I want to make that explicit because the notes summary sometimes makes it sound like text messaging is included.
+[00:29:07] Leah (BSA): No automatic merging of duplicate cases. The duplicate warning idea isn't approved. Security role definitions and the status mapping for daily reporting remain open.
+[00:29:17] Chloe (Reporting Analyst): Daily open counts by queue and category are approved. I'll take the action to draft the list of statuses that qualify as open, and to check historical data quality.
+[00:29:29] Nina (QA Lead): I'll draft positive, negative, and boundary UAT cases, but I'll label tests that depend on unresolved trigger, timing, or permission details as not ready for final approval.
+[00:29:41] Priya (Security Analyst): I'll review sensitive-field restrictions, allowable identifiers, role permissions, and the notification content. I need actual proposed examples before approving the final configurations.
+[00:29:51] Leah (BSA): One correction to the auto-summary: it says we approved a four-hour first-response SLA. We did not. We discussed service expectations generally, but there is no approved response-time SLA.
+[00:30:03] Maya (Operations Manager): Exactly. Please strike that from the decisions. It's a potential future service metric, not a requirement for Release 1.
+[00:30:11] Leah (BSA): Good. I'll circulate the draft requirements and stories, with evidence references and open questions. No one should treat the autogenerated summary as a signed decision record.
+[00:30:22] Eli (Service Supervisor): Thanks, everyone. And apologies, the transcript caption apparently called the Access Support queue 'excess support' a few times. It should be Access Support.
+[00:30:32] Ravi (CRM Engineer): I have the technical follow-ups. I'll confirm queue IDs, integration constraints, notification failure options, and whether CRM history provides the audit attributes requested.
+[00:30:42] Maya (Operations Manager): Thanks. Let's review those before moving anything to the development queue. I'd rather have fewer accurate stories than a big pile of assumptions.
+[00:30:52] Leah (BSA): Agreed. I'm ending the meeting. I'll send the action list and the transcript for everyone to review. Thanks, all.
+[00:31:00] System: Recording stopped.

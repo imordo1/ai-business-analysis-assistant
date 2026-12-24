@@ -1,0 +1,20 @@
+﻿requirement_id,story_id,test_id,coverage_status
+REQ-001,US-001,TC-001,Test Draft Linked
+REQ-002,,,No User Story
+REQ-003,,,No User Story
+REQ-004,US-002,TC-002,Test Draft Linked
+REQ-004,US-010,,No Test Draft
+REQ-005,US-003,TC-003,Test Draft Linked
+REQ-005,US-006,TC-006,Test Draft Linked
+REQ-006,US-004,TC-004,Test Draft Linked
+REQ-007,US-005,TC-005,Test Draft Linked
+REQ-008,US-005,TC-005,Test Draft Linked
+REQ-009,US-003,TC-003,Test Draft Linked
+REQ-009,US-006,TC-006,Test Draft Linked
+REQ-010,,,No User Story
+REQ-011,US-007,TC-007,Test Draft Linked
+REQ-012,US-008,TC-008,Test Draft Linked
+REQ-013,US-009,TC-009,Test Draft Linked
+REQ-014,US-002,,No Test Draft
+REQ-014,US-004,,No Test Draft
+REQ-014,US-010,TC-010,Test Draft Linked

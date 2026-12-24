@@ -1,0 +1,530 @@
+{
+  "meeting_title": "Member Service Case Intake & Routing Pilot",
+  "requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "title": "Use existing CRM for pilot case intake",
+      "description": "The pilot must improve case creation and routing within the existing CRM, without replacing the CRM itself.",
+      "status": "confirmed",
+      "evidence_quote": "We're improving how cases are created and routed inside our existing CRM, with no replacement of the CRM itself.",
+      "source_timestamp": "00:01:27"
+    },
+    {
+      "requirement_id": "REQ-002",
+      "title": "Support web form and agent-entered case intake",
+      "description": "Release 1 must accept cases from the website contact form and from service agents entering cases manually.",
+      "status": "confirmed",
+      "evidence_quote": "The website contact form and cases entered by service agents. Those two are approved.",
+      "source_timestamp": "00:03:02"
+    },
+    {
+      "requirement_id": "REQ-003",
+      "title": "Exclude email-to-case automation from Release 1",
+      "description": "Automatic ingestion from the shared service mailbox or email-to-case workflow is out of scope for the pilot release.",
+      "status": "confirmed",
+      "evidence_quote": "Email-to-case automation is out of scope for release one.",
+      "source_timestamp": "00:03:55"
+    },
+    {
+      "requirement_id": "REQ-004",
+      "title": "Require base case fields",
+      "description": "Category, short summary, and preferred contact method are required fields for the pilot.",
+      "status": "confirmed",
+      "evidence_quote": "For the pilot, category, short summary, and preferred contact method are required. I approve those three.",
+      "source_timestamp": "00:04:31"
+    },
+    {
+      "requirement_id": "REQ-005",
+      "title": "Do not require a finalized identity rule yet",
+      "description": "The exact identity matching rule for cases is not approved yet and needs further decision.",
+      "status": "unclear",
+      "evidence_quote": "Whether a member identifier or contact detail is mandatory still needs a decision, correct?",
+      "source_timestamp": "00:04:42"
+    },
+    {
+      "requirement_id": "REQ-006",
+      "title": "Disallow highly sensitive data in intake and notification content",
+      "description": "The solution must not allow full Social Security numbers, payment card details, passwords, or other sensitive content in intake fields or acknowledgment emails.",
+      "status": "confirmed",
+      "evidence_quote": "We should not put full Social Security numbers, payment card details, or passwords into any of these fields. That's a firm security requirement, not optional guidance.",
+      "source_timestamp": "00:05:04"
+    },
+    {
+      "requirement_id": "REQ-007",
+      "title": "Route by approved category mapping",
+      "description": "Cases must route based on the selected category to Billing Support, Access Support, General Service, or Triage for Other.",
+      "status": "confirmed",
+      "evidence_quote": "Let's approve that category mapping for pilot use: Billing Support, Access Support, General Service, and Triage for Other. We can define queue IDs during configuration.",
+      "source_timestamp": "00:06:54"
+    },
+    {
+      "requirement_id": "REQ-008",
+      "title": "Retain submissions when routing fails",
+      "description": "If routing cannot find a destination queue or the mapping is disabled, the case must not be silently discarded and must be retained in some fallback handling path.",
+      "status": "confirmed",
+      "evidence_quote": "I approve that we must not silently discard a submission when routing fails.",
+      "source_timestamp": "00:07:40"
+    },
+    {
+      "requirement_id": "REQ-009",
+      "title": "Allow authorized agents to correct category and trigger reassignment",
+      "description": "Authorized service agents must be able to correct a case category and have the case reassigned accordingly, with the change recorded.",
+      "status": "confirmed",
+      "evidence_quote": "Approved. Authorized service agents must be able to correct the category and have the case reassigned accordingly. We should record who made that change.",
+      "source_timestamp": "00:08:54"
+    },
+    {
+      "requirement_id": "REQ-010",
+      "title": "Do not auto-merge or auto-delete suspected duplicates",
+      "description": "Release 1 must not automatically merge or delete suspected duplicate cases.",
+      "status": "confirmed",
+      "evidence_quote": "No auto-merge and no automatic deletion of suspected duplicates.",
+      "source_timestamp": "00:10:15"
+    },
+    {
+      "requirement_id": "REQ-011",
+      "title": "Investigate duplicate warning only, not approved for release",
+      "description": "A duplicate warning may be considered later, but it is not approved for Release 1.",
+      "status": "proposed",
+      "evidence_quote": "I support investigating it, but please don't call the warning approved for this release.",
+      "source_timestamp": "00:10:59"
+    },
+    {
+      "requirement_id": "REQ-012",
+      "title": "Send web acknowledgment email after successful case creation",
+      "description": "For web-submitted cases, send a minimal acknowledgment email only after the case has been successfully created.",
+      "status": "confirmed",
+      "evidence_quote": "Let's approve after successful case creation. Do not send a positive acknowledgment if no case record was created.",
+      "source_timestamp": "00:14:08"
+    },
+    {
+      "requirement_id": "REQ-013",
+      "title": "Include case reference in acknowledgment email and omit sensitive content",
+      "description": "The acknowledgment email must include the case reference number and a neutral receipt message, but not the full free-text description or other sensitive content.",
+      "status": "confirmed",
+      "evidence_quote": "Yes, include the case reference number and a neutral message saying we received the inquiry. Don't promise a resolution date until we've agreed an SLA.",
+      "source_timestamp": "00:12:52"
+    },
+    {
+      "requirement_id": "REQ-014",
+      "title": "Do not commit to a five-minute acknowledgment SLA",
+      "description": "A five-minute acknowledgment target was discussed, but it is not approved as a Release 1 SLA requirement.",
+      "status": "confirmed",
+      "evidence_quote": "Five minutes is a proposed goal for analysis, not a signed-off SLA.",
+      "source_timestamp": "00:14:48"
+    },
+    {
+      "requirement_id": "REQ-015",
+      "title": "No SMS acknowledgments in Release 1",
+      "description": "SMS acknowledgments are excluded from the pilot release.",
+      "status": "confirmed",
+      "evidence_quote": "Not in Release 1. SMS acknowledgments are out of scope for the pilot",
+      "source_timestamp": "00:15:07"
+    },
+    {
+      "requirement_id": "REQ-016",
+      "title": "Visible notification failure handling",
+      "description": "If acknowledgment delivery fails, the failure must be visible to support rather than disappearing silently.",
+      "status": "confirmed",
+      "evidence_quote": "We do need failures visible to support rather than silently disappearing.",
+      "source_timestamp": "00:15:38"
+    },
+    {
+      "requirement_id": "REQ-017",
+      "title": "Apply least privilege role-based access",
+      "description": "Agents should see cases assigned to their queues, and supervisors may need broader access, but the exact role matrix is not finalized.",
+      "status": "proposed",
+      "evidence_quote": "Agents should see cases assigned to their queues, and supervisors may need broader access. But I have not approved the exact role matrix.",
+      "source_timestamp": "00:16:06"
+    },
+    {
+      "requirement_id": "REQ-018",
+      "title": "Maintain audit history of material case changes",
+      "description": "The system must retain audit history showing who made material changes, when they were made, and what changed.",
+      "status": "confirmed",
+      "evidence_quote": "The system must retain an audit history of material case changes: who made them, when, and what changed. I'm approving that.",
+      "source_timestamp": "00:16:58"
+    },
+    {
+      "requirement_id": "REQ-019",
+      "title": "Use synthetic or masked test data",
+      "description": "Testing must use fake/synthetic cases or properly masked data, not real member information.",
+      "status": "confirmed",
+      "evidence_quote": "Approved. We can test with fake cases. We don't need real member records to prove the routing and audit flow.",
+      "source_timestamp": "00:18:24"
+    },
+    {
+      "requirement_id": "REQ-020",
+      "title": "Provide daily open case count report by category and queue",
+      "description": "Supervisors need a daily operational report showing open case counts by category and assigned queue, accessible in the CRM for the pilot.",
+      "status": "confirmed",
+      "evidence_quote": "I approve that daily breakdown for the pilot. We need an operational report showing open case counts by category and queue, using the current CRM data.",
+      "source_timestamp": "00:19:09"
+    },
+    {
+      "requirement_id": "REQ-021",
+      "title": "Do not approve first-response time KPI yet",
+      "description": "Average time to first response is not approved as a pilot KPI and its calculation remains unresolved.",
+      "status": "confirmed",
+      "evidence_quote": "Please leave first-response time as a future reporting candidate. I haven't approved that KPI or its calculation.",
+      "source_timestamp": "00:19:52"
+    },
+    {
+      "requirement_id": "REQ-022",
+      "title": "Report access in CRM is sufficient for pilot",
+      "description": "The report does not need scheduled email delivery for Release 1; CRM access for supervisors is sufficient.",
+      "status": "confirmed",
+      "evidence_quote": "A report accessible to supervisors in the CRM is enough for pilot.",
+      "source_timestamp": "00:20:25"
+    },
+    {
+      "requirement_id": "REQ-023",
+      "title": "Open-status mapping remains unresolved",
+      "description": "The exact statuses that count as open are not yet finalized and need documentation/confirmation.",
+      "status": "unclear",
+      "evidence_quote": "I'd include New, Assigned, and Waiting on Member, but I need to check the actual statuses in the CRM configuration.",
+      "source_timestamp": "00:20:44"
+    },
+    {
+      "requirement_id": "REQ-024",
+      "title": "No silent loss or false success on web submission",
+      "description": "Web submissions must not be silently lost, and customers must not be told a submission succeeded unless the case exists.",
+      "status": "confirmed",
+      "evidence_quote": "Yes. No silent loss, and no false success. That's approved.",
+      "source_timestamp": "00:22:16"
+    },
+    {
+      "requirement_id": "REQ-025",
+      "title": "Validation feedback must not discard user-entered text",
+      "description": "If input is invalid, the system must provide clear validation feedback and not silently discard the entered text.",
+      "status": "confirmed",
+      "evidence_quote": "the business requirement is clear validation feedback when input is invalid, without silently discarding the text.",
+      "source_timestamp": "00:23:19"
+    },
+    {
+      "requirement_id": "REQ-026",
+      "title": "Notification failures must not delete created cases",
+      "description": "A successfully created case must remain available even if the acknowledgment email fails to send, and support must be able to see the failure.",
+      "status": "confirmed",
+      "evidence_quote": "Notification failures must not delete a successfully created case. Support should be able to see that the acknowledgment failed.",
+      "source_timestamp": "00:23:48"
+    },
+    {
+      "requirement_id": "REQ-027",
+      "title": "Training required before launch",
+      "description": "Agent training is required before launch, though the exact format is undecided.",
+      "status": "confirmed",
+      "evidence_quote": "Training is required before launch, but the exact format isn't agreed.",
+      "source_timestamp": "00:27:04"
+    }
+  ],
+  "user_stories": [
+    {
+      "story_id": "US-001",
+      "summary": "Standardize pilot case intake in the existing CRM",
+      "user_story": "As an operations team member, I want web form and agent-entered cases to be created in the existing CRM, so that service requests are captured consistently in one system.",
+      "acceptance_criteria": [
+        "Given a web form submission, when the submission is valid, then a case is created in the existing CRM.",
+        "Given an agent manually enters a request, when the form is submitted, then a case is created in the existing CRM.",
+        "Given a service request, when it is processed for the pilot, then the CRM is used rather than a replacement system."
+      ],
+      "priority": "Unassigned",
+      "linked_requirement_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003"
+      ]
+    },
+    {
+      "story_id": "US-002",
+      "summary": "Capture required intake fields and validate sensitive content",
+      "user_story": "As an agent or website user, I want the pilot case form to require core fields and block sensitive content, so that cases are created with consistent information and reduced privacy risk.",
+      "acceptance_criteria": [
+        "Given a new case submission, when category, short summary, and preferred contact method are provided, then the case can be submitted.",
+        "Given a case submission, when a prohibited sensitive value is entered, then the system rejects or prevents that content from being stored.",
+        "Given a case submission, when required fields are missing, then the system displays validation feedback."
+      ],
+      "priority": "Unassigned",
+      "linked_requirement_ids": [
+        "REQ-004",
+        "REQ-006",
+        "REQ-025"
+      ]
+    },
+    {
+      "story_id": "US-003",
+      "summary": "Route cases to the correct queue based on category",
+      "user_story": "As a service supervisor, I want cases routed by the selected category, so that work lands in the correct support queue.",
+      "acceptance_criteria": [
+        "Given a case with category Billing, when it is saved, then it routes to Billing Support.",
+        "Given a case with category Account Access, when it is saved, then it routes to Access Support.",
+        "Given a case with category General Inquiry, when it is saved, then it routes to General Service.",
+        "Given a case with category Other, when it is saved, then it routes to Triage."
+      ],
+      "priority": "Unassigned",
+      "linked_requirement_ids": [
+        "REQ-007",
+        "REQ-008",
+        "REQ-009"
+      ]
+    },
+    {
+      "story_id": "US-004",
+      "summary": "Allow authorized agents to reclassify cases and preserve audit history",
+      "user_story": "As an authorized service agent, I want to correct a case category and have the change recorded, so that misrouted cases can be reassigned and traced.",
+      "acceptance_criteria": [
+        "Given an authorized agent, when they update a case category, then the case is reassigned accordingly.",
+        "Given a material case change, when it is saved, then the audit history records who changed it and when.",
+        "Given a case update, when an unauthorized user attempts to edit routing-related information, then the system prevents the change."
+      ],
+      "priority": "Unassigned",
+      "linked_requirement_ids": [
+        "REQ-009",
+        "REQ-017",
+        "REQ-018"
+      ]
+    },
+    {
+      "story_id": "US-005",
+      "summary": "Prevent duplicate case loss and auto-merging",
+      "user_story": "As a service supervisor, I want suspected duplicate cases retained without automatic merging or deletion, so that potentially distinct issues are not lost.",
+      "acceptance_criteria": [
+        "Given suspected duplicate cases, when they are processed, then the system does not automatically merge them.",
+        "Given suspected duplicate cases, when duplicate handling occurs, then the system does not automatically delete any case.",
+        "Given a routing or intake process, when a duplicate is suspected, then the case remains available for review."
+      ],
+      "priority": "Unassigned",
+      "linked_requirement_ids": [
+        "REQ-010",
+        "REQ-011"
+      ]
+    },
+    {
+      "story_id": "US-006",
+      "summary": "Send acknowledgment email after successful web case creation",
+      "user_story": "As a web customer, I want an acknowledgment email after my case is successfully created, so that I know my request was received.",
+      "acceptance_criteria": [
+        "Given a successfully created web case, when the acknowledgment is sent, then it includes the case reference and a neutral receipt message.",
+        "Given a web case submission, when the case creation fails, then no positive acknowledgment is sent.",
+        "Given acknowledgment content, when it is prepared, then it does not include sensitive free-text details."
+      ],
+      "priority": "Unassigned",
+      "linked_requirement_ids": [
+        "REQ-012",
+        "REQ-013",
+        "REQ-024",
+        "REQ-026"
+      ]
+    },
+    {
+      "story_id": "US-007",
+      "summary": "Provide pilot operational reporting in CRM",
+      "user_story": "As a supervisor, I want to view daily open case counts by category and queue in the CRM, so that I can monitor pilot workload without spreadsheets.",
+      "acceptance_criteria": [
+        "Given open cases in the CRM, when the supervisor opens the report, then the report shows counts by category and queue.",
+        "Given the pilot report, when it is accessed, then it is available within the CRM.",
+        "Given reporting requirements, when first-response timing is considered, then it is treated as out of scope for Release 1."
+      ],
+      "priority": "Unassigned",
+      "linked_requirement_ids": [
+        "REQ-020",
+        "REQ-022",
+        "REQ-021",
+        "REQ-023"
+      ]
+    },
+    {
+      "story_id": "US-008",
+      "summary": "Use synthetic data and prepare launch training",
+      "user_story": "As a project team member, I want to test with synthetic data and complete launch training, so that the pilot can be validated safely and the team is prepared for release.",
+      "acceptance_criteria": [
+        "Given UAT execution, when test cases are prepared, then they use synthetic or masked data.",
+        "Given launch readiness, when the pilot is prepared for release, then training has been completed or scheduled.",
+        "Given security review, when test evidence is reviewed, then no real member information is used in shared environments."
+      ],
+      "priority": "Unassigned",
+      "linked_requirement_ids": [
+        "REQ-019",
+        "REQ-027"
+      ]
+    }
+  ],
+  "uat_test_cases": [
+    {
+      "test_id": "TC-001",
+      "story_id": "US-001",
+      "linked_requirement_ids": [
+        "REQ-002"
+      ],
+      "test_type": "positive",
+      "title": "Create a case from web form and agent entry",
+      "preconditions": "The CRM pilot configuration is active and test users have access to the web form and agent case entry form.",
+      "steps": [
+        "Submit a valid case through the web form.",
+        "Create a case manually using the agent entry form."
+      ],
+      "expected_result": "In both channels, a case is created successfully in the existing CRM."
+    },
+    {
+      "test_id": "TC-002",
+      "story_id": "US-002",
+      "linked_requirement_ids": [
+        "REQ-004",
+        "REQ-006",
+        "REQ-025"
+      ],
+      "test_type": "negative",
+      "title": "Reject missing required fields and prohibited sensitive values",
+      "preconditions": "The case intake form is available for testing with synthetic data.",
+      "steps": [
+        "Submit a case without one of the required fields.",
+        "Submit a case containing a prohibited sensitive value.",
+        "Review the validation response."
+      ],
+      "expected_result": "The system blocks the invalid submission, shows validation feedback, and does not accept prohibited sensitive content."
+    },
+    {
+      "test_id": "TC-003",
+      "story_id": "US-003",
+      "linked_requirement_ids": [
+        "REQ-007"
+      ],
+      "test_type": "positive",
+      "title": "Route each approved category to the correct queue",
+      "preconditions": "Queue mappings for the pilot categories are configured in the CRM.",
+      "steps": [
+        "Create a case with category Billing.",
+        "Create a case with category Account Access.",
+        "Create a case with category General Inquiry.",
+        "Create a case with category Other."
+      ],
+      "expected_result": "Each case is routed to the approved destination queue for its selected category."
+    },
+    {
+      "test_id": "TC-004",
+      "story_id": "US-003",
+      "linked_requirement_ids": [
+        "REQ-008"
+      ],
+      "test_type": "negative",
+      "title": "Retain case when routing cannot resolve destination",
+      "preconditions": "A routing failure condition is available in the test environment.",
+      "steps": [
+        "Create a valid case while the destination queue mapping is unavailable or disabled.",
+        "Observe the system response."
+      ],
+      "expected_result": "The submission is not silently discarded, and the case remains retained for fallback handling."
+    },
+    {
+      "test_id": "TC-005",
+      "story_id": "US-004",
+      "linked_requirement_ids": [
+        "REQ-009",
+        "REQ-018"
+      ],
+      "test_type": "positive",
+      "title": "Authorized agent reassigns category and audit history records the change",
+      "preconditions": "An authorized agent account exists and a case is available for reassignment.",
+      "steps": [
+        "Open an existing case.",
+        "Change the category using the authorized agent account.",
+        "Save the case and review the audit history."
+      ],
+      "expected_result": "The case is reassigned according to the new category, and the audit history records the actor, time, and changed field."
+    },
+    {
+      "test_id": "TC-006",
+      "story_id": "US-005",
+      "linked_requirement_ids": [
+        "REQ-010"
+      ],
+      "test_type": "negative",
+      "title": "Do not auto-merge suspected duplicate cases",
+      "preconditions": "Two cases with similar details exist in the test environment.",
+      "steps": [
+        "Trigger the duplicate scenario during intake or review.",
+        "Observe whether the system merges or deletes either case."
+      ],
+      "expected_result": "The system does not automatically merge or delete the suspected duplicate cases."
+    },
+    {
+      "test_id": "TC-007",
+      "story_id": "US-006",
+      "linked_requirement_ids": [
+        "REQ-012",
+        "REQ-013",
+        "REQ-024",
+        "REQ-026"
+      ],
+      "test_type": "positive",
+      "title": "Send acknowledgment only after successful case creation",
+      "preconditions": "The web case submission is available and the email service is configured for test notifications.",
+      "steps": [
+        "Submit a valid web case.",
+        "Confirm the case is created successfully.",
+        "Review the acknowledgment email content."
+      ],
+      "expected_result": "An acknowledgment email is sent only after successful creation, and it includes the case reference and a neutral receipt message without sensitive content."
+    },
+    {
+      "test_id": "TC-008",
+      "story_id": "US-006",
+      "linked_requirement_ids": [
+        "REQ-024",
+        "REQ-026"
+      ],
+      "test_type": "negative",
+      "title": "Do not send false success when web case creation fails",
+      "preconditions": "A case creation failure scenario can be simulated.",
+      "steps": [
+        "Submit a web case while forcing the case creation to fail.",
+        "Observe the customer-facing response and support visibility."
+      ],
+      "expected_result": "The customer is not told the case was successfully created, and the failed notification path does not remove any successfully created case."
+    },
+    {
+      "test_id": "TC-009",
+      "story_id": "US-007",
+      "linked_requirement_ids": [
+        "REQ-020",
+        "REQ-022"
+      ],
+      "test_type": "positive",
+      "title": "View daily open case report in CRM",
+      "preconditions": "Open cases exist across multiple categories and queues.",
+      "steps": [
+        "Open the pilot reporting view in the CRM.",
+        "Review the open case counts displayed."
+      ],
+      "expected_result": "The report is available in the CRM and shows daily open case counts by category and queue."
+    },
+    {
+      "test_id": "TC-010",
+      "story_id": "US-008",
+      "linked_requirement_ids": [
+        "REQ-019"
+      ],
+      "test_type": "boundary",
+      "title": "Execute UAT with synthetic test data only",
+      "preconditions": "UAT environment is available and synthetic test records are prepared.",
+      "steps": [
+        "Load or create test cases using synthetic data.",
+        "Run selected positive and negative test scenarios.",
+        "Verify no real member records are used."
+      ],
+      "expected_result": "UAT can be completed using synthetic or masked data only, with no real member information loaded into the test environment."
+    }
+  ],
+  "open_questions": [
+    "What exact identity rule should be applied when member ID is missing, and which fields become conditionally required based on the preferred contact method?",
+    "What are the approved queue IDs and the fallback ownership/alert design when routing fails?",
+    "Should duplicate warnings be included in a later release, and if so, what matching logic and privacy controls will govern them?",
+    "What are the final acknowledgment email template, sender configuration, and retry/failure recovery approach for notification delivery?",
+    "What roles and permissions are included in the final security matrix for read, edit, reassignment, and audit-log access?",
+    "Which CRM statuses count as open for reporting, and what is the final status-to-open mapping?",
+    "What is the approved process for agent-assisted resubmission when the website shows an error, if any?",
+    "What is the required launch training format and readiness criteria?",
+    "Is the audit history required to expose previous values, and what are the retention rules?",
+    "Should scheduled report delivery be added later, and what distribution/privacy controls would apply?"
+  ]
+}

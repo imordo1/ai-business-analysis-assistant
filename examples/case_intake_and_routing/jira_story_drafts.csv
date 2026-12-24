@@ -1,0 +1,26 @@
+﻿story_id,linked_requirement_ids,summary,user_story,acceptance_criteria,priority,review_status,review_comments
+US-001,"REQ-001, REQ-002, REQ-003",Standardize pilot case intake in the existing CRM,"As an operations team member, I want web form and agent-entered cases to be created in the existing CRM, so that service requests are captured consistently in one system.","Given a web form submission, when the submission is valid, then a case is created in the existing CRM.
+Given an agent manually enters a request, when the form is submitted, then a case is created in the existing CRM.
+Given a service request, when it is processed for the pilot, then the CRM is used rather than a replacement system.",Unassigned,Pending Review,
+US-002,"REQ-004, REQ-006, REQ-025",Capture required intake fields and validate sensitive content,"As an agent or website user, I want the pilot case form to require core fields and block sensitive content, so that cases are created with consistent information and reduced privacy risk.","Given a new case submission, when category, short summary, and preferred contact method are provided, then the case can be submitted.
+Given a case submission, when a prohibited sensitive value is entered, then the system rejects or prevents that content from being stored.
+Given a case submission, when required fields are missing, then the system displays validation feedback.",Unassigned,Pending Review,
+US-003,"REQ-007, REQ-008, REQ-009",Route cases to the correct queue based on category,"As a service supervisor, I want cases routed by the selected category, so that work lands in the correct support queue.","Given a case with category Billing, when it is saved, then it routes to Billing Support.
+Given a case with category Account Access, when it is saved, then it routes to Access Support.
+Given a case with category General Inquiry, when it is saved, then it routes to General Service.
+Given a case with category Other, when it is saved, then it routes to Triage.",Unassigned,Pending Review,
+US-004,"REQ-009, REQ-017, REQ-018",Allow authorized agents to reclassify cases and preserve audit history,"As an authorized service agent, I want to correct a case category and have the change recorded, so that misrouted cases can be reassigned and traced.","Given an authorized agent, when they update a case category, then the case is reassigned accordingly.
+Given a material case change, when it is saved, then the audit history records who changed it and when.
+Given a case update, when an unauthorized user attempts to edit routing-related information, then the system prevents the change.",Unassigned,Pending Review,
+US-005,"REQ-010, REQ-011",Prevent duplicate case loss and auto-merging,"As a service supervisor, I want suspected duplicate cases retained without automatic merging or deletion, so that potentially distinct issues are not lost.","Given suspected duplicate cases, when they are processed, then the system does not automatically merge them.
+Given suspected duplicate cases, when duplicate handling occurs, then the system does not automatically delete any case.
+Given a routing or intake process, when a duplicate is suspected, then the case remains available for review.",Unassigned,Pending Review,
+US-006,"REQ-012, REQ-013, REQ-024, REQ-026",Send acknowledgment email after successful web case creation,"As a web customer, I want an acknowledgment email after my case is successfully created, so that I know my request was received.","Given a successfully created web case, when the acknowledgment is sent, then it includes the case reference and a neutral receipt message.
+Given a web case submission, when the case creation fails, then no positive acknowledgment is sent.
+Given acknowledgment content, when it is prepared, then it does not include sensitive free-text details.",Unassigned,Pending Review,
+US-007,"REQ-020, REQ-022, REQ-021, REQ-023",Provide pilot operational reporting in CRM,"As a supervisor, I want to view daily open case counts by category and queue in the CRM, so that I can monitor pilot workload without spreadsheets.","Given open cases in the CRM, when the supervisor opens the report, then the report shows counts by category and queue.
+Given the pilot report, when it is accessed, then it is available within the CRM.
+Given reporting requirements, when first-response timing is considered, then it is treated as out of scope for Release 1.",Unassigned,Pending Review,
+US-008,"REQ-019, REQ-027",Use synthetic data and prepare launch training,"As a project team member, I want to test with synthetic data and complete launch training, so that the pilot can be validated safely and the team is prepared for release.","Given UAT execution, when test cases are prepared, then they use synthetic or masked data.
+Given launch readiness, when the pilot is prepared for release, then training has been completed or scheduled.
+Given security review, when test evidence is reviewed, then no real member information is used in shared environments.",Unassigned,Pending Review,

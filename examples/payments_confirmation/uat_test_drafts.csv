@@ -1,0 +1,14 @@
+﻿test_id,story_id,linked_requirement_ids,test_type,title,preconditions,steps,expected_result,review_status,review_comments
+TC-001,US-001,REQ-001,positive,Automated confirmation email is sent for a qualifying payment event,A payment confirmation event is available for processing and email delivery is enabled.,"1. Submit or simulate a qualifying payment confirmation event.
+2. Allow the confirmation process to run.
+3. Check the customer email inbox or delivery log.",An automated payment confirmation email is sent without manual intervention.,Pending Review,
+TC-002,US-002,REQ-002,positive,Confirmation email includes required payment details,A payment confirmation email is generated.,"1. Generate a confirmation email for a payment.
+2. Review the email content.","The email contains a confirmation reference, payment amount, and payment date.",Pending Review,
+TC-003,US-003,REQ-003,negative,Full account number is not displayed in confirmation email,A payment confirmation email is generated and the account number exists in the source data.,"1. Generate a confirmation email for a payment with account data available.
+2. Review the email content for account-identifying information.",The full account number is not displayed in the email.,Pending Review,
+TC-004,US-004,REQ-005,negative,Failed email delivery is logged for support visibility,Email delivery is configured to fail or an invalid delivery condition is simulated.,"1. Trigger a confirmation email.
+2. Force or simulate a delivery failure.
+3. Check the support-visible logs or status screen.",The failed delivery attempt is logged and visible to support staff.,Pending Review,
+TC-005,US-005,REQ-006,negative,Duplicate status events do not create duplicate emails,A payment has an associated event identifier and duplicate status events can be submitted.,"1. Submit the first payment status event.
+2. Submit a duplicate status event for the same payment.
+3. Check the email notifications sent for the payment.",Only one confirmation email is generated for the payment.,Pending Review,
