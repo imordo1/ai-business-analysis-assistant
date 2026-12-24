@@ -138,7 +138,7 @@ Live mode makes an API request. The JSON and four CSV files are written to `outp
 
 ## Current limitations and future improvements
 
-This is a working V1.1 proof of concept, not a production requirements-management system. AI-generated content requires BSA review. Pydantic validates output structure and Python checks certain traceability relationships, but neither guarantees that all meaningful requirements have been extracted or interpreted correctly. The RISE prompt includes a completeness-review instruction, but it is part of the same AI request—not an independent verification step.
+This is a working V1.0 proof of concept. AI-generated content requires BSA review. Pydantic validates output structure and Python checks certain traceability relationships, but neither guarantees that all meaningful requirements have been extracted or interpreted correctly. The RISE prompt includes a completeness-review instruction, but it is part of the same AI request—not an independent verification step.
 
 The application does not automatically verify every evidence quote, record stakeholder approvals, create Jira issues, or execute UAT. Open questions are retained in JSON rather than a separate tracking CSV.
 
