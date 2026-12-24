@@ -4,9 +4,9 @@
 
 ## Why I built this
 
-A lot of business analysis work starts with messy notes. People raise questions, suggest solutions, make decisions, and sometimes leave important details unresolved. Turning those discussions into clear requirements, user stories, and test cases takes time.
+Even when teams use AI to record transcripts or summarize meetings, business analysis still starts in the weeds—with unstructured discussions full of ideas, unanswered questions, and unresolved details. Bridging the gap from a rough recap to clear requirements, user stories, and test cases takes time.
 
-I built this project to explore how AI could help with the first draft **without taking decisions away from the analyst or stakeholders**. I used ChatGPT as a technical thought partner to help develop the code, refresh my knowledge, and explore different approaches. My focus was on understanding the workflow, questioning the results, and applying my business analysis experience to the design.
+I built this tool to see how generative AI can accelerate that first draft while keeping analysts and stakeholders in control of the actual decisions. Using ChatGPT as a technical thought partner to build the code and explore different implementations, I focused on shaping the end-to-end workflow, critically evaluating the AI's outputs, and grounding the design in practical business analysis experience.
 
 ## What it does
 
@@ -43,7 +43,7 @@ I included four fictional scenarios to demonstrate how the application handles d
 
 **[View saved outputs](examples/payments_confirmation/)**
 
-A payment-related discussion used to demonstrate the requirements-to-UAT workflow. The example includes a structured JSON analysis and four CSV exports.
+A payment-related discussion used to demonstrate the requirements-to-UAT workflow. The example includes a structured JSON analysis and four CSV exports:
 
 - [Analysis JSON](examples/payments_confirmation/meeting_notes_analysis.json)
 - [Requirements review](examples/payments_confirmation/requirements_review.csv)
@@ -57,13 +57,9 @@ A payment-related discussion used to demonstrate the requirements-to-UAT workflo
 
 **[View saved outputs](examples/case_intake_and_routing/)**
 
-A less polished stakeholder conversation with interruptions, competing requirements, and unresolved decisions. It helps test whether the application separates supported business needs from information requiring clarification.
+An unpolished meeting transcript featuring cross-talk, conflicting requirements, and open decisions. Used to evaluate how well the tool distinguishes validated requirements from ambiguities requiring follow-up.
 
-- [Analysis JSON](examples/case_intake_and_routing/meeting_notes_v1_analysis.json)
-- [Requirements review](examples/case_intake_and_routing/requirements_review.csv)
-- [Jira-style story drafts](examples/case_intake_and_routing/jira_story_drafts.csv)
-- [UAT test drafts](examples/case_intake_and_routing/uat_test_drafts.csv)
-- [Traceability matrix](examples/case_intake_and_routing/traceability_matrix.csv)
+Includes the saved analysis JSON and corresponding CSV exports.
 
 **Input notes:** [`samples/meeting_notes_case_intake_routing.txt`](samples/meeting_notes_case_intake_routing.txt)
 
@@ -71,9 +67,9 @@ A less polished stakeholder conversation with interruptions, competing requireme
 
 **[View saved outputs](examples/core_banking_conversion/)**
 
-A fictional credit union kickoff for a migration from Fiserv Spectrum to Fiserv DNA. The meeting spans eight business pillars: Member Services, Deposits, Lending, Payments & Cards, Digital Banking, Branch & Support, Finance, and Risk & Compliance. It tests how the application handles shared business rules, cross-team dependencies, financial controls, scope decisions, and unresolved migration questions.
+A realistic kickoff transcript for a credit union core migration (Fiserv Spectrum to Fiserv DNA) involving eight teams: Member Services, Deposits, Lending, Payments & Cards, Digital Banking, Branch & Support, Finance, and Risk & Compliance. Designed to test the app's ability to untangle cross-team dependencies, shared business rules, compliance controls, scope boundaries, and unresolved questions.
 
-The example folder contains the saved analysis JSON and its requirements, user story, UAT, and traceability CSV exports.
+Includes the saved analysis JSON and corresponding CSV exports.
 
 **Input notes:** [`samples/meeting_notes_core_banking_conversion_kickoff.txt`](samples/meeting_notes_core_banking_conversion_kickoff.txt)
 
@@ -81,13 +77,13 @@ The example folder contains the saved analysis JSON and its requirements, user s
 
 **[View saved outputs](examples/core_banking_conversion_messy/)**
 
-A second core-banking scenario written as informal working notes rather than a structured transcript. Shorthand, repeated points, contradictions, and missing details test how the application handles unstructured information without inventing answers. Source timestamps may correctly be reported as `not available`.
+A companion core-banking dataset written as rough, informal working notes instead of a clean transcript. Including shorthand, duplicate points, contradictions, and gaps, this scenario tests how well the tool handles unstructured text without inventing details—correctly marking source timestamps as 'not available'.
 
-The example folder contains the saved analysis JSON and corresponding CSV exports.
+Includes the saved analysis JSON and corresponding CSV exports.
 
 **Input notes:** [`samples/meeting_notes_spectrum_to_dna_messy_working_notes.txt`](samples/meeting_notes_spectrum_to_dna_messy_working_notes.txt)
 
-Both core-banking scenarios are **synthetic training examples**, not documentation from a real credit union conversion. In all four scenarios, the useful question isn't just whether the files were generated; it's whether the proposed requirements, classifications, and tests accurately reflect the source information.
+Note: All sample scenarios use fictional data—none of this comes from real client or credit union records.
 
 ## How it works
 
@@ -138,8 +134,13 @@ Live mode makes an API request. The JSON and four CSV files are written to `outp
 
 ## Current limitations and future improvements
 
-This is a working V1.0 proof of concept. AI-generated content requires BSA review. Pydantic validates output structure and Python checks certain traceability relationships, but neither guarantees that all meaningful requirements have been extracted or interpreted correctly. The RISE prompt includes a completeness-review instruction, but it is part of the same AI request—not an independent verification step.
+This is a working v1.0 proof of concept, and all AI-generated outputs still require BSA review. While Pydantic validates the output schema and Python checks traceability links, neither guarantees that every requirement was captured or interpreted accurately. The RISE prompt includes a completeness-review step, but because it runs within the same AI call, it isn't an independent verification check.
 
-The application does not automatically verify every evidence quote, record stakeholder approvals, create Jira issues, or execute UAT. Open questions are retained in JSON rather than a separate tracking CSV.
+Currently, the tool does not verify exact quote matches against the source text, track stakeholder sign-offs, push tickets to Jira, or execute UAT. Open questions are also stored only in the JSON output rather than exported to their own CSV.
 
-A future version could separate requirements discovery from downstream artifact generation, run an independent coverage review, and compare findings with a BSA-reviewed reference inventory. For V1.0, I focused on a working and understandable prototype whose outputs can be inspected, questioned, and improved.
+Ideas for v2.0:
+- Separate requirements discovery from downstream story and test generation
+- Add an independent second-pass coverage check
+- Benchmark outputs against a BSA-reviewed reference baseline
+
+For v1.0, the goal was keeping the prototype transparent and easy to inspect so every output can be questioned and refined.
