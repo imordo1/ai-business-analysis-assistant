@@ -6,10 +6,9 @@ All generated artifacts require human review; the application does not
 approve requirements or submit issues to Jira.
 """
 
-import argparse  # Read named options supplied at the command line.
-import csv  # Write comma-separated-value files using the standard library.
-from pathlib import Path  # Work with file and directory paths.
-
+import argparse  # Read named options supplied at the CLI.
+import csv  # Write CSV files using this standard library.
+from pathlib import Path  # Allows filepath handling
 from analyzer import extract_requirements, inspect_notes
 
 
@@ -36,7 +35,8 @@ def export_requirements_csv(analysis, output_dir):
     with csv_file.open("w", newline="", encoding="utf-8-sig") as file:
         writer = csv.DictWriter(file, fieldnames=fieldnames)
         writer.writeheader()
-
+        # The AI-generated requirements are treated as drafts for a BSA review
+        # The requirements must be validated for accuracy and completeness before approved for downstream use
         for requirement in analysis.requirements:
             row = requirement.model_dump()  # Pydantic object -> Python dict.
             row["review_status"] = "Pending Review"
@@ -131,8 +131,7 @@ def export_traceability_csv(analysis, output_dir):
     stories = analysis.user_stories
     tests = analysis.uat_test_cases
 
-    # A set holds unique requirement IDs. A dictionary lets us look up a
-    # user story by its ID rather than searching the list each time.
+    # A set holds unique requirement IDs. A dictionary lets us look up a user story by its ID rather than searching the list each time.
     req_ids = {requirement.requirement_id for requirement in requirements}
     story_by_id = {story.story_id: story for story in stories}
 
@@ -171,7 +170,8 @@ def export_traceability_csv(analysis, output_dir):
         writer = csv.DictWriter(file, fieldnames=fieldnames)
         writer.writeheader()
 
-        # Start with EVERY requirement, including those with no story.
+        # Use requirements as the starting point for traceability.
+        # Retain requirements without linked stories to identify coverage gaps during backlog refinement and UAT planning.
         for requirement in requirements:
             req_id = requirement.requirement_id
             linked_stories = [
@@ -189,7 +189,8 @@ def export_traceability_csv(analysis, output_dir):
                 continue  # Move to the next requirement.
 
             for story in linked_stories:
-                # Do not assume a test covers every requirement in its story.
+                # A user story may address multiple requirements, while a test case may validate only a subset.
+                # Match both story and requirement IDs to avoid overstating test coverage in the traceability matrix.
                 linked_tests = [
                     test for test in tests
                     if test.story_id == story.story_id
@@ -245,7 +246,7 @@ def main():
     print("\n--- Meeting Notes For You---")
     print(meeting_notes)
 
-    # 5. Only --live initiates a paid OpenAI API request.
+    # 5. Only the --live glag initiates a paid OpenAI API request.
     if args.live:
         analysis = extract_requirements(meeting_notes)
         print("\n--- AI Requirements Analysis ---")
@@ -261,8 +262,8 @@ def main():
         )
         print(f"\nAnalysis saved to: {output_file}")
 
-        # 7. All four CSVs are generated from this SAME analysis object.
-        # The CSV filenames are fixed and will be overwritten on another run.
+        # 7. Generate all downstream artifacts from the same structured analysis to maintain consistency across requirements, user stories, test cases and the traceability matrix.
+        # This also avoids additional API calls/generation costs.
         requirements_file = export_requirements_csv(analysis, output_folder)
         print(f"Requirements CSV saved: {requirements_file}")
 
