@@ -1,9 +1,28 @@
-"""AI Business Analysis Assistant — command-line entry point and CSV exporters.
+"""
+AI Business Analysis Assistant
+Author: Itai Mordo
 
-The analyzer module extracts structured business-analysis from the meeting content.
-This module reads meeting notes, coordinates analysis, and exports the drafts.
-All generated artifacts require human review; the application does not
-approve requirements or submit issues to Jira.
+Purpose:
+    Transform unstructured stakeholder meeting notes into structured business analysis deliverables using generative AI.
+
+Responsibilities:
+    - Read and inspect meeting notes.
+    - Coordinate AI-powered requirements extraction.
+    - Export requirements for business review.
+    - Generate draft Jira user stories and acceptance criteria.
+    - Generate draft UAT test scenarios.
+    - Build a Requirements Traceability Matrix (RTM).
+
+Design Considerations:
+    - Maintain human oversight of AI-generated deliverables.
+    - Preserve traceability across downstream artifacts.
+    - Identify missing requirement and test coverage.
+    - Minimize unnecessary API calls.
+    - Support Excel-compatible business review workflows.
+
+Limitations:
+    Generated artifacts require human validation.
+    The application does not approve requirements, execute tests,  or submit issues directly to Jira.
 """
 
 import argparse  # Read named options supplied at the CLI.
