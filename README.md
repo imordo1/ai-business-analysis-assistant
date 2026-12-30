@@ -4,9 +4,9 @@
 
 ## Why I built this
 
-Even when teams use AI to record transcripts or summarize meetings, business analysis still starts in the weeds—with unstructured discussions full of ideas, unanswered questions, and unresolved details. Bridging the gap from a rough recap to clear requirements, user stories, and test cases takes time.
+Business analysis still begins with raw, unstructured conversation—even when AI tools can record transcripts or summarize meetings. Early discussions are messy: ideas overlap, questions linger, and details remain unresolved. Turning that rough input into clear requirements, user stories, and test cases remains a slow, manual step.
 
-I built this tool to see how generative AI can accelerate that first draft while keeping analysts and stakeholders in control of the actual decisions. Using ChatGPT as a technical thought partner to build the code and explore different implementations, I focused on shaping the end-to-end workflow, critically evaluating the AI's outputs, and grounding the design in practical business analysis experience.
+I built this tool to explore how generative AI can accelerate that first draft while keeping analysts and stakeholders in control of the actual decisions. With ChatGPT as a technical thought partner, I focused on shaping the end‑to‑end workflow, evaluating outputs critically, and grounding the design in practical business analysis experience.
 
 ## What it does
 
@@ -134,7 +134,7 @@ Live mode makes an API request. The JSON and four CSV files are written to `outp
 
 ## Current limitations and future improvements
 
-This is a working v1.0 proof of concept, and all AI-generated outputs still require BSA review. While Pydantic validates the output schema and Python checks traceability links, neither guarantees that every requirement was captured or interpreted accurately. The RISE prompt includes a completeness-review step, but because it runs within the same AI call, it isn't an independent verification check.
+This is a working v1.0 proof of concept, and all AI-generated outputs still require BSA review. While Pydantic validates the output schema and Python checks traceability links, neither guarantees that every requirement was captured or interpreted accurately. The RISE prompt includes a completeness-review step, but because it runs within the same AI call, it isn't an independent verification check (future version).
 
 Currently, the tool does not verify exact quote matches against the source text, track stakeholder sign-offs, push tickets to Jira, or execute UAT. Open questions are also stored only in the JSON output rather than exported to their own CSV.
 
